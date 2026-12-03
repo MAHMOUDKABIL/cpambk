@@ -455,6 +455,8 @@ a.book-cover:hover{transform:translateY(-4px);}
   .frame-in img{clip-path:none !important;}
 }
 
+.home-cards{justify-self:center;width:100%;max-width:520px;margin:0;}
+
 /* ---------- النوافذ والنماذج ---------- */
 .modal-overlay{position:fixed;inset:0;z-index:1200;background:rgba(8,17,29,.62);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
 .modal-overlay.show{opacity:1;pointer-events:auto;}
