@@ -122,6 +122,7 @@ if(mount){
           ${s.faq && s.faq.length ? `<h2>أسئلة متكررة</h2><div class="faq-wrap">${s.faq.map(f => `<div class="faq-item"><button class="faq-q" aria-expanded="false"><span>${clean(f[0])}</span><span class="fi"></span></button><div class="faq-a"><div>${clean(f[1])}</div></div></div>`).join('')}</div>` : ''}
         </div>
         <aside class="svc-aside">
+          <figure class="aside-doc frame-in"><img src="img/${['audit','reports'].includes(s.id) ? 'report-cover' : 'letterhead'}.jpg" alt="" width="640" height="905" loading="lazy"><figcaption>${['audit','reports'].includes(s.id) ? 'غلاف تقرير مراقب الحسابات الصادر عن المكتب' : 'تصدر المذكرات والعروض على ورق المكتب الرسمي'}</figcaption></figure>
           <h3>طلب الخدمة</h3>
           <p>أرسل لنا وصفًا مختصرًا لما تحتاجه، وسنحدد معك المستندات والموعد.</p>
           <a href="contact.html" class="btn btn-primary">طلب استشارة</a>
@@ -132,6 +133,7 @@ if(mount){
     </section>`;
   }
   if(window.__observeReveals) window.__observeReveals(mount);
+  mount.querySelectorAll('.frame-in').forEach(f => { if('IntersectionObserver' in window){ const o = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ f.classList.add('in'); o.disconnect(); } }), {threshold:.2}); o.observe(f); } else f.classList.add('in'); });
   if(window.__bindFaq) window.__bindFaq(mount);
 }
 

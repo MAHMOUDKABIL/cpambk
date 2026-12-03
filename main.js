@@ -187,6 +187,52 @@ function observeReveals(scope){
 window.__observeReveals = observeReveals;
 observeReveals();
 
+
+/* ---------- طبقة التجربة ---------- */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* الشعار يُخط: يُرسم محيطه بالذهبي ثم يمتلئ */
+const logo = document.querySelector('.logo-draw');
+if(logo && document.documentElement.classList.contains('js-draw')){
+  const paths = [...logo.querySelectorAll('path')];
+  paths.forEach((p, i) => {
+    let len = 0; try{ len = p.getTotalLength(); }catch(e){ len = 4000; }
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+    p.style.transition = `stroke-dashoffset ${i ? 1.6 : 2.4}s cubic-bezier(.65,0,.35,1) ${i ? 1.0 : .2}s, fill-opacity 1.2s ease 2.5s, stroke-opacity 1.2s ease 2.7s`;
+  });
+  const start = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    paths.forEach(p => p.style.strokeDashoffset = 0);
+    logo.classList.add('drawn');
+  }));
+  if('IntersectionObserver' in window){
+    const lo = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ lo.disconnect(); start(); } }, {threshold:.35});
+    lo.observe(logo);
+  } else start();
+}
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
+
+/* الصور بإطار يظهر مرة واحدة */
+const frames = document.querySelectorAll('.frame-in');
+if(frames.length && 'IntersectionObserver' in window && !reduceMotion){
+  const fio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); fio.unobserve(e.target); } }), {threshold:.2});
+  frames.forEach(f => fio.observe(f));
+} else frames.forEach(f => f.classList.add('in'));
+
+/* غلاف الكتاب يميل مع الماوس */
+if(finePointer && !reduceMotion){
+  document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.classList.add('tilting');
+      el.style.transform = `perspective(900px) rotateY(${(px - .5) * 14}deg) rotateX(${(.5 - py) * 10}deg) translateY(-4px)`;
+      el.style.setProperty('--gx', (px * 100) + '%'); el.style.setProperty('--gy', (py * 100) + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('tilting'); el.style.transform = ''; });
+  });
+}
+
 /* ---------- الأسئلة ---------- */
 function bindFaq(scope){
   (scope || document).querySelectorAll('.faq-item').forEach(item => {

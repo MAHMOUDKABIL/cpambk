@@ -41,7 +41,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;}
 body{font-family:var(--font);font-size:17px;line-height:1.85;color:var(--text);background:var(--paper);direction:rtl;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-img{max-width:100%;display:block;}
+img{max-width:100%;height:auto;display:block;}
 a{color:inherit;text-decoration:none;}
 ul,ol{list-style:none;}
 button,input,select,textarea{font:inherit;color:inherit;}
@@ -363,6 +363,97 @@ a.book-cover:hover{transform:translateY(-4px);}
 .split.list-wide{grid-template-columns:.75fr 1.25fr;}
 .form-group .choice input{width:17px;height:17px;min-height:0;padding:0;box-shadow:none;}
 .hero-facts b,.book-facts b{white-space:nowrap;}
+
+/* =========================================================
+   طبقة التجربة: الشعار المرسوم، المطبوعات، الحركة المهنية
+========================================================= */
+/* الهيدر يصغر عند التمرير */
+.nav-inner{transition:height .35s var(--ease);}
+.brand-logo{transition:height .35s var(--ease);}
+.site-header.scrolled .nav-inner{height:72px;}
+.site-header.scrolled .brand-logo{height:50px;}
+
+/* الشعار يُرسم في الواجهة كأنه يُخط */
+.hero-panel{background:radial-gradient(120% 80% at 50% 40%,#13243A 0%,var(--ink) 70%);}
+.hero-panel::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(201,164,92,.10) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 2.2s var(--ease) 2.8s 1 forwards;pointer-events:none;}
+@keyframes sheen{to{transform:translateX(100%);}}
+.logo-draw{height:440px;width:auto;position:relative;overflow:visible;}
+.logo-draw path{stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round;transition:fill-opacity 1.2s var(--ease),stroke-opacity 1.2s var(--ease);}
+.js-draw .logo-draw path{fill-opacity:0;}
+.js-draw .logo-draw.drawn path{fill-opacity:1;stroke-opacity:0;transition-delay:var(--fill-delay,2.2s);}
+.hero-panel figcaption{opacity:0;transition:opacity 1s var(--ease) 2.6s;}
+.is-ready .hero-panel figcaption{opacity:1;}
+
+/* العنوان الرئيسي: دخول هادئ مرة واحدة */
+.hero-text > *{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.is-ready .hero-text > *{opacity:1;transform:none;}
+.is-ready .hero-text > *:nth-child(2){transition-delay:.1s;}
+.is-ready .hero-text > *:nth-child(3){transition-delay:.2s;}
+.is-ready .hero-text > *:nth-child(4){transition-delay:.3s;}
+.is-ready .hero-text > *:nth-child(5){transition-delay:.4s;}
+
+/* مطبوعات المكتب */
+.about-home{align-items:center;}
+.about-home .cred{margin-top:36px;}
+.stack{position:relative;aspect-ratio:1/1.2;max-width:520px;width:100%;justify-self:center;margin:0;}
+.st{position:absolute;box-shadow:0 30px 50px -28px rgba(14,27,44,.55),0 2px 6px rgba(14,27,44,.12);transition:transform .7s var(--ease);}
+.st-1{width:52%;top:0;right:0;transform:rotate(3deg);}
+.st-2{width:52%;top:5%;left:4%;transform:rotate(-4deg);}
+.st-3{width:58%;bottom:9%;right:20%;border-radius:10px;transform:rotate(2deg);}
+.stack:hover .st-1{transform:rotate(6deg) translate(-4%,-3%);}
+.stack:hover .st-2{transform:rotate(-7deg) translate(4%,-2%);}
+.stack:hover .st-3{transform:rotate(0deg) translateY(4%);}
+.stack figcaption{position:absolute;bottom:0;inset-inline:0;text-align:center;font-size:13.5px;color:var(--muted);}
+.stack::before{content:'';position:absolute;inset:6% 6% 16% 8%;border:1px solid var(--gold-soft);transform:translate(-18px,18px);}
+
+.cards-pair{position:relative;margin:48px 0 0;aspect-ratio:1.3/1;max-width:460px;}
+.cards-pair img{position:absolute;width:74%;border-radius:10px;box-shadow:0 24px 40px -24px rgba(14,27,44,.6);transition:transform .6s var(--ease);}
+.cp-back{top:0;left:0;transform:rotate(-5deg);}
+.cp-front{bottom:0;right:0;transform:rotate(3deg);}
+.cards-pair:hover .cp-back{transform:rotate(-8deg) translate(-4%,-4%);}
+.cards-pair:hover .cp-front{transform:rotate(1deg) translate(3%,3%);}
+
+/* صورة الخدمة في الشريط الجانبي */
+.aside-doc{margin:0 0 24px;position:relative;}
+.aside-doc img{width:72%;margin-inline:auto;box-shadow:0 20px 40px -24px rgba(14,27,44,.55);}
+.aside-doc figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
+
+/* غلاف الكتاب يميل مع حركة الماوس */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .5s var(--ease),box-shadow .5s var(--ease);position:relative;}
+.tilt::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.22),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none;}
+.tilt:hover::after{opacity:1;}
+.tilt.tilting{transition:transform .08s linear;}
+
+/* علامة مائية للشعار في رؤوس الصفحات */
+.page-hero{position:relative;overflow:hidden;}
+.page-hero::after{content:'';position:absolute;left:6%;top:50%;width:240px;height:610px;transform:translateY(-50%) rotate(-8deg);background:url(logo.svg) no-repeat center/contain;opacity:.07;pointer-events:none;}
+.page-hero .container{position:relative;z-index:1;}
+
+/* الصور تظهر بإطار ذهبي مرة واحدة */
+.frame-in img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1);}
+.frame-in.in img{clip-path:inset(0 0 0 0);}
+
+/* روابط الخدمات: سهم يتحرك وخط ذهبي يمتد */
+.practice a{position:relative;}
+.practice a::after{content:'';position:absolute;bottom:-1px;inset-inline:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease);}
+.practice a:hover::after{transform:scaleX(1);}
+
+@media (max-width:1024px){
+  .stack{max-width:440px;margin-top:20px;}
+  .page-hero::after{width:150px;height:380px;left:2%;}
+  .logo-draw{height:300px;}
+}
+@media (max-width:720px){
+  .logo-draw{height:250px;}
+  .stack{max-width:340px;}
+  .page-hero::after{opacity:.05;}
+}
+@media (prefers-reduced-motion:reduce){
+  .js-draw .logo-draw path{fill-opacity:1 !important;stroke-opacity:0 !important;}
+  .hero-text > *{opacity:1 !important;transform:none !important;}
+  .hero-panel::after{display:none;}
+  .frame-in img{clip-path:none !important;}
+}
 
 /* ---------- النوافذ والنماذج ---------- */
 .modal-overlay{position:fixed;inset:0;z-index:1200;background:rgba(8,17,29,.62);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
