@@ -11,36 +11,54 @@
 <meta name="theme-color" content="#0E1B2C"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <link rel="stylesheet" href="style.css"/>
-<title>محاكي المراجعة التعليمي | محمود الباز قابيل</title>
+<title>محاكي المراجعة | مكتب محمود الباز قابيل</title>
 </head>
 <body>
-
-<div class="scroll-progress" id="scrollProgress"></div>
-
+<!--chrome:start-->
 <div class="topbar">
-  <div class="container topbar-inner">
-    <div class="topbar-info">
-      <a href="tel:+201100811408"><i class="fa-solid fa-phone"></i> 01100811408</a>
-      <a href="https://wa.me/201067777481" class="hide-s"><i class="fa-brands fa-whatsapp"></i> 01067777481</a>
-      <span class="d-none-m hide-s"><i class="fa-solid fa-clock"></i> السبت - الخميس: 9 ص - 5 م</span>
+  <div class="container">
+    <div class="tb-group tb-loc">
+      <span>الإسماعيلية · الشرقية</span>
+      <span class="sep hide-s"></span>
+      <span class="hide-s">السبت إلى الخميس، 9 ص إلى 5 م</span>
     </div>
-    <div class="topbar-links">
-      <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://wa.me/201067777481"><i class="fa-brands fa-whatsapp"></i></a>
-      <a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-      <span class="topbar-sep"></span>
-      <a href="index.html" style="color:#fff;font-weight:700;font-size:13px;padding:5px 14px;border:1px solid rgba(255,255,255,.2);border-radius:8px;"><i class="fa-solid fa-house" style="margin-left:5px;"></i> الرئيسية</a>
+    <div class="tb-group">
+      <a href="tel:+201100811408" class="num">01100811408</a>
+      <span class="sep hide-s"></span>
+      <a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="num hide-s">01067777481</a>
+      <span class="sep"></span>
+      <span class="tb-auth"><a href="admin.html">تسجيل الدخول</a><button type="button" data-open-register>تسجيل جديد</button></span>
     </div>
   </div>
 </div>
-
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="مكتب محمود الباز قابيل، الصفحة الرئيسية">
+      <img class="brand-logo" src="logo.svg" alt="" width="25" height="62"/>
+      <span class="brand-text"><strong>محمود الباز قابيل</strong><span>محاسب ومراجع قانوني · خبير ضرائب</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="services.html">الخدمات</a>
+      <a href="book.html">موسوعة الضرائب</a>
+      <a href="articles.html">المقالات</a>
+      <a href="tools.html" class="active">الأدوات</a>
+      <a href="about.html">عن المكتب</a>
+      <a href="contact.html">التواصل</a>
+      <a href="contact.html" class="nav-cta">طلب استشارة</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
 <section class="page-hero">
   <div class="container">
-    <div class="crumbs"><a href="index.html">الرئيسية</a><i class="fa-solid fa-chevron-left"></i><a href="tools.html">الأدوات الذكية</a><i class="fa-solid fa-chevron-left"></i><span class="cur">محاكي المراجعة</span></div>
-    <h1>محاكي المراجعة <em>التعليمي التفاعلي</em></h1>
-    <p>رحلة تفصيلية عبر مراحل المراجعة وفق معايير المراجعة المصرية — تعلّم بالخطوات والتطبيقات العملية</p>
+    <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><span class="cur">محاكي المراجعة</span></nav>
+    <h1>محاكي المراجعة</h1>
+    <p>تطبيق تعليمي يمر بمراحل عملية المراجعة وفق معايير المراجعة المصرية.</p>
   </div>
 </section>
+<!--chrome:end-->
+
 
 <section class="section" style="padding-top:40px;padding-bottom:80px;">
   <div class="container">
@@ -48,18 +66,70 @@
   </div>
 </section>
 
+<!--foot:start-->
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-bottom" style="border-top:none;">
-      <span>© 2026 محمود الباز قابيل — جميع الحقوق محفوظة</span>
-      <span><a href="tools.html">العودة إلى الأدوات الذكية</a></span>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="logo-light.svg" alt="" width="34" height="84"/><div><b>محمود الباز قابيل</b><span>محاسب ومراجع قانوني · خبير ضرائب</span></div></div>
+        <p>مقيد بسجل المحاسبين والمراجعين بوزارة المالية برقم <span class="num">44887</span>.</p>
+      </div>
+      <div>
+        <h4>الخدمات</h4>
+        <ul><li><a href="service.html?s=audit">مراجعة الحسابات</a></li><li><a href="service.html?s=tax">الضرائب والمنازعات الضريبية</a></li><li><a href="service.html?s=reports">اعتماد القوائم المالية</a></li><li><a href="service.html?s=setup">تأسيس الشركات</a></li><li><a href="service.html?s=feasibility">دراسات الجدوى</a></li><li><a href="service.html?s=import">حلول الاستيراد</a></li></ul>
+      </div>
+      <div>
+        <h4>المكتب</h4>
+        <ul>
+          <li><a href="about.html">عن المكتب</a></li>
+          <li><a href="book.html">موسوعة الضرائب المصرية</a></li>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="tools.html">الأدوات المهنية</a></li>
+          <li><a href="contact.html">التواصل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>التواصل</h4>
+        <ul>
+          <li><a href="tel:+201100811408" class="num">01100811408</a></li>
+          <li><a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="num">01067777481</a></li>
+          <li><a href="mailto:mahmoudbazkabil@gmail.com">mahmoudbazkabil@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank" rel="noopener">لينكدإن</a> · <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank" rel="noopener">فيسبوك</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مكتب محمود الباز قابيل. جميع الحقوق محفوظة.</span>
+      <span class="tb-auth"><a href="admin.html">تسجيل الدخول</a> · <button type="button" data-open-register style="color:inherit">تسجيل جديد</button></span>
     </div>
   </div>
 </footer>
-
-<button class="to-top" id="toTop"><i class="fa-solid fa-arrow-up"></i></button>
-<a href="https://wa.me/201067777481" class="wa-float" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-
+<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="modal-overlay" id="registerModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <button class="modal-close" data-close-register aria-label="إغلاق">&times;</button>
+    <h3 id="regTitle">تسجيل جديد</h3>
+    <p>سجّل بياناتك ليتواصل معك المكتب، ولتصلك تحديثات الضرائب والإصدارات الجديدة.</p>
+    <form id="registerForm" autocomplete="off">
+      <div class="form-group"><label for="rg-name">الاسم</label><input id="rg-name" name="name" type="text" required></div>
+      <div class="form-row">
+        <div class="form-group"><label for="rg-phone">رقم الهاتف</label><input id="rg-phone" name="phone" type="tel" required dir="ltr" pattern="[0-9+ ]{8,15}"></div>
+        <div class="form-group"><label for="rg-email">البريد الإلكتروني</label><input id="rg-email" name="email" type="email" dir="ltr"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="rg-job">الصفة</label><select id="rg-job" name="job"><option>صاحب عمل أو شركة</option><option>محاسب</option><option>محامٍ</option><option>طالب أو حديث تخرج</option><option>أخرى</option></select></div>
+        <div class="form-group"><label for="rg-gov">المحافظة</label><input id="rg-gov" name="gov" type="text"></div>
+      </div>
+      <div class="form-group"><label for="rg-note">ما الذي تحتاجه؟ <span class="muted">(اختياري)</span></label><textarea id="rg-note" name="note" style="min-height:80px"></textarea></div>
+      <div class="form-error" id="rgError"></div>
+      <button class="btn btn-primary full-btn" type="submit">تسجيل</button>
+      <p class="form-note">تُستخدم بياناتك للتواصل معك فقط، ولا تُشارك مع أي جهة.</p>
+    </form>
+    <div class="ok"><b>تم التسجيل</b><p class="muted">شكرًا لك، سيتواصل معك المكتب.</p></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<!--foot:end-->
 <script src="main.js"></script>
 <script>
 (function(){
@@ -273,7 +343,7 @@ function renderFinal(){
   const list = answers.map(a => `
     <div style="display:flex;gap:12px;padding:12px 16px;background:var(--gray-50);border-radius:10px;border-right:4px solid ${a.correct?'#1FA855':'#DC2626'};">
       <i class="fa-solid ${a.correct?'fa-circle-check':'fa-circle-xmark'}" style="color:${a.correct?'#1FA855':'#DC2626'};margin-top:4px;"></i>
-      <div><b style="color:var(--navy-800);">المرحلة ${a.stage}</b> <span style="color:var(--gray-500);font-size:13px;">— ${a.correct?'صحيح':'خطأ'}</span></div>
+      <div><b style="color:var(--navy-800);">المرحلة ${a.stage}</b> <span style="color:var(--gray-500);font-size:13px;">· ${a.correct?'صحيح':'خطأ'}</span></div>
     </div>`).join('');
 
   root.innerHTML = `
@@ -281,7 +351,7 @@ function renderFinal(){
       <div style="width:80px;height:80px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(140deg,var(--navy-800),var(--navy-600));color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;"><i class="fa-solid fa-graduation-cap"></i></div>
       <h2 style="color:var(--navy-800);font-size:28px;margin-bottom:8px;">اكتملت المحاكاة!</h2>
       <div class="sim-score">${score}<span style="font-size:32px;color:var(--gray-400);">/${STAGES.length}</span></div>
-      <div class="sim-rate ${rateClass}">${rate} — ${percent}%</div>
+      <div class="sim-rate ${rateClass}">${rate} · ${percent}%</div>
       <p style="color:var(--gray-600);font-size:16px;max-width:500px;margin:0 auto 24px;">${msg}</p>
       <div style="text-align:right;max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:10px;">${list}</div>
       <div class="sim-actions" style="justify-content:center;margin-top:30px;">

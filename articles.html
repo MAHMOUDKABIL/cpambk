@@ -3,129 +3,155 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="مقالات متخصصة في المحاسبة والضرائب والفاتورة الإلكترونية وتأسيس الشركات - محمود الباز قابيل."/>
+<title>المقالات | مكتب محمود الباز قابيل</title>
+<meta name="description" content="مقالات في الضرائب المصرية والفاتورة الإلكترونية وتأسيس الشركات ودراسات الجدوى."/>
 <meta name="author" content="محمود الباز قابيل"/>
-<link rel="icon" type="image/png" href="icon-64.png"/>
+<meta name="theme-color" content="#0E1B2C"/>
+<link rel="icon" type="image/svg+xml" href="logo.svg"/>
+<link rel="icon" type="image/png" href="icon-64.png" sizes="64x64"/>
 <link rel="apple-touch-icon" href="icon-192.png"/>
 <link rel="manifest" href="manifest.webmanifest.json"/>
-<meta name="theme-color" content="#0E1B2C"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="style.css"/>
-<title>المقالات | محمود الباز قابيل</title>
 </head>
 <body>
-
-<div class="scroll-progress" id="scrollProgress"></div>
-
 <div class="topbar">
-  <div class="container topbar-inner">
-    <div class="topbar-info">
-      <a href="tel:+201100811408"><i class="fa-solid fa-phone"></i> 01100811408</a>
-      <a href="https://wa.me/201067777481" class="hide-s"><i class="fa-brands fa-whatsapp"></i> 01067777481</a>
-      <span class="d-none-m hide-s"><i class="fa-solid fa-clock"></i> السبت - الخميس: 9 ص - 5 م</span>
+  <div class="container">
+    <div class="tb-group tb-loc">
+      <span>الإسماعيلية · الشرقية</span>
+      <span class="sep hide-s"></span>
+      <span class="hide-s">السبت إلى الخميس، 9 ص إلى 5 م</span>
     </div>
-    <div class="topbar-links">
-      <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://wa.me/201067777481"><i class="fa-brands fa-whatsapp"></i></a>
-      <a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-      <span class="topbar-sep"></span>
-      <button class="admin-link" data-open-login><i class="fa-solid fa-user-shield"></i> دخول الإدارة</button>
+    <div class="tb-group">
+      <a href="tel:+201100811408" class="num">01100811408</a>
+      <span class="sep hide-s"></span>
+      <a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="num hide-s">01067777481</a>
+      <span class="sep"></span>
+      <span class="tb-auth"><a href="admin.html">تسجيل الدخول</a><button type="button" data-open-register>تسجيل جديد</button></span>
     </div>
   </div>
 </div>
-
 <header class="site-header" id="siteHeader">
   <div class="container nav-inner">
-    <a href="index.html" class="brand">
-      <img class="brand-logo" src="logo.png" alt="شعار محمود الباز قابيل" onerror="this.className='brand-diamond';this.removeAttribute('src');this.alt=''"/>
-      <div class="brand-text"><strong>محمود الباز قابيل</strong><span>محاسب ومراجع قانوني وخبير ضرائب</span></div>
+    <a href="index.html" class="brand" aria-label="مكتب محمود الباز قابيل، الصفحة الرئيسية">
+      <img class="brand-logo" src="logo.svg" alt="" width="25" height="62"/>
+      <span class="brand-text"><strong>محمود الباز قابيل</strong><span>محاسب ومراجع قانوني · خبير ضرائب</span></span>
     </a>
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
       <a href="index.html">الرئيسية</a>
-      <a href="services.html">خدماتنا</a>
-      <a href="tools.html">الأدوات الذكية</a>
-      <a href="articles.html">المقالات</a>
-      <a href="about.html">من نحن</a>
-      <a href="contact.html">تواصل معنا</a>
-      <a href="contact.html" class="nav-cta">احجز استشارة</a>
+      <a href="services.html">الخدمات</a>
+      <a href="book.html">موسوعة الضرائب</a>
+      <a href="articles.html" class="active">المقالات</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="about.html">عن المكتب</a>
+      <a href="contact.html">التواصل</a>
+      <a href="contact.html" class="nav-cta">طلب استشارة</a>
     </nav>
-    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
-
-<section class="page-hero">
+<main><section class="page-hero">
   <div class="container">
-    <div class="crumbs"><a href="index.html">الرئيسية</a><i class="fa-solid fa-chevron-left"></i><span class="cur">المقالات</span></div>
-    <h1>الرؤى و<em>المقالات</em> المتخصصة</h1>
-    <p>متابعة أولاً بأول لآخر القرارات والقوانين الضريبية والمحاسبية في مصر، مع تحليلات ونصائح عملية لأصحاب الأعمال.</p>
+    <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span class="cur">المقالات</span></nav>
+    <h1>المقالات</h1>
+    <p>مقالات في الضرائب والمحاسبة والإجراءات، مكتوبة لأصحاب الأعمال والمحاسبين.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="articles-toolbar reveal">
-      <div class="search-box">
-        <input type="text" id="articleSearch" placeholder="ابحث في المقالات...">
-        <i class="fa-solid fa-magnifying-glass"></i>
-      </div>
+    <div class="articles-toolbar">
+      <div class="search-box"><input type="search" id="articleSearch" placeholder="ابحث في المقالات" aria-label="ابحث في المقالات"></div>
       <div class="cat-filters" id="catFilters"></div>
     </div>
     <div class="articles-grid" id="articlesGrid"></div>
   </div>
 </section>
-
-<section class="cta-band">
-  <div class="container">
-    <h2 class="reveal">لديك سؤال <em>ضريبي أو محاسبي</em>؟</h2>
-    <p class="reveal d1">فريقنا جاهز للإجابة على كل استفساراتك.</p>
-    <div class="cta-actions reveal d2">
-      <a href="contact.html" class="btn btn-navy"><i class="fa-solid fa-calendar-check"></i> احجز استشارة مجانية</a>
-      <a href="https://wa.me/201067777481" class="btn btn-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i> راسلنا واتساب</a>
+</main>
+<section class="contact-band">
+  <div class="container cb-grid">
+    <div>
+      <h2>للتواصل مع المكتب</h2>
+      <p>اتصل بنا أو أرسل رسالة على واتساب، وسنحدد معك موعدًا في أحد الفرعين أو نتابع معك عن بعد.</p>
+      <div class="cb-actions">
+        <a href="tel:+201100811408" class="btn btn-gold">اتصال <span class="num">01100811408</span></a>
+        <a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="btn btn-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg> واتساب</a>
+      </div>
+    </div>
+    <div class="office">
+      <h4>فرع الإسماعيلية</h4>
+      <p>107 شارع التحرير، الإسماعيلية أول<br>بجوار البنك العقاري</p>
+    </div>
+    <div class="office">
+      <h4>فرع الشرقية</h4>
+      <p>الصالحية القديمة، دوران عطالله، فاقوس<br>أعلى البنك الريفي</p>
     </div>
   </div>
 </section>
-
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><img class="footer-logo" src="logo-light.png" alt="شعار محمود الباز قابيل" onerror="this.className='fd';this.removeAttribute('src');this.alt=''"/><b>محمود الباز قابيل</b></div>
-        <p>محاسب ومراجع قانوني وخبير ضرائب. خدمات تأسيس الشركات والمراجعة والاستشارات الضريبية ودراسات الجدوى.</p>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://wa.me/201067777481"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-        </div>
+        <div class="footer-brand"><img src="logo-light.svg" alt="" width="34" height="84"/><div><b>محمود الباز قابيل</b><span>محاسب ومراجع قانوني · خبير ضرائب</span></div></div>
+        <p>مقيد بسجل المحاسبين والمراجعين بوزارة المالية برقم <span class="num">44887</span>.</p>
       </div>
-      <div><h4>روابط سريعة</h4><ul><li><a href="index.html"><i class="fa-solid fa-chevron-left"></i> الرئيسية</a></li><li><a href="services.html"><i class="fa-solid fa-chevron-left"></i> خدماتنا</a></li><li><a href="tools.html"><i class="fa-solid fa-chevron-left"></i> الأدوات الذكية</a></li><li><a href="articles.html"><i class="fa-solid fa-chevron-left"></i> المقالات</a></li><li><a href="contact.html"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a></li></ul></div>
-      <div><h4>الأدوات الذكية</h4><ul><li><a href="invoice-audit.html"><i class="fa-solid fa-chevron-left"></i> فحص الفواتير بالذكاء الاصطناعي</a></li><li><a href="gs1.html"><i class="fa-solid fa-chevron-left"></i> أكواد GS1 العربية</a></li><li><a href="audit-sim.html"><i class="fa-solid fa-chevron-left"></i> محاكي المراجعة التعليمي</a></li></ul></div>
-      <div><h4>تواصل معنا</h4><ul><li><i class="fa-solid fa-location-dot"></i><span>الإسماعيلية: 107 ش التحرير</span></li><li><i class="fa-solid fa-location-dot"></i><span>الشرقية: دوران عطالله الشربيني</span></li><li><i class="fa-solid fa-phone"></i><a href="tel:+201100811408" style="direction:ltr;">01100811408</a></li><li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/201067777481" style="direction:ltr;">01067777481</a></li></ul></div>
+      <div>
+        <h4>الخدمات</h4>
+        <ul><li><a href="service.html?s=audit">مراجعة الحسابات</a></li><li><a href="service.html?s=tax">الضرائب والمنازعات الضريبية</a></li><li><a href="service.html?s=reports">اعتماد القوائم المالية</a></li><li><a href="service.html?s=setup">تأسيس الشركات</a></li><li><a href="service.html?s=feasibility">دراسات الجدوى</a></li><li><a href="service.html?s=import">حلول الاستيراد</a></li></ul>
+      </div>
+      <div>
+        <h4>المكتب</h4>
+        <ul>
+          <li><a href="about.html">عن المكتب</a></li>
+          <li><a href="book.html">موسوعة الضرائب المصرية</a></li>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="tools.html">الأدوات المهنية</a></li>
+          <li><a href="contact.html">التواصل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>التواصل</h4>
+        <ul>
+          <li><a href="tel:+201100811408" class="num">01100811408</a></li>
+          <li><a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="num">01067777481</a></li>
+          <li><a href="mailto:mahmoudbazkabil@gmail.com">mahmoudbazkabil@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank" rel="noopener">لينكدإن</a> · <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank" rel="noopener">فيسبوك</a></li>
+        </ul>
+      </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 محمود الباز قابيل — جميع الحقوق محفوظة</span>
-      <span><a href="#" data-open-login>دخول الإدارة</a></span>
+      <span>© 2026 مكتب محمود الباز قابيل. جميع الحقوق محفوظة.</span>
+      <span class="tb-auth"><a href="admin.html">تسجيل الدخول</a> · <button type="button" data-open-register style="color:inherit">تسجيل جديد</button></span>
     </div>
   </div>
 </footer>
-
-<button class="to-top" id="toTop"><i class="fa-solid fa-arrow-up"></i></button>
-<a href="https://wa.me/201067777481" class="wa-float" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-
-<div class="modal-overlay" id="loginModal">
-  <div class="modal-box">
-    <button class="modal-close" id="closeLoginBtn"><i class="fa-solid fa-xmark"></i></button>
-    <div class="modal-emblem"><i class="fa-solid fa-user-shield"></i></div>
-    <h3>لوحة التحكم</h3>
-    <p>أدخل بيانات الدخول للمتابعة إلى لوحة الإدارة</p>
-    <form id="loginForm">
-      <div class="form-group"><label>اسم المستخدم</label><input type="text" id="loginUser" required></div>
-      <div class="form-group"><label>كلمة المرور</label><input type="password" id="loginPass" required></div>
-      <div class="form-error" id="loginError"></div>
-      <button class="btn btn-navy full-btn" type="submit"><i class="fa-solid fa-lock-open"></i> تسجيل الدخول</button>
+<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<a href="https://wa.me/201067777481" class="wa-float" target="_blank" rel="noopener" aria-label="مراسلة المكتب على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span>واتساب</span></a>
+<div class="modal-overlay" id="registerModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <button class="modal-close" data-close-register aria-label="إغلاق">&times;</button>
+    <h3 id="regTitle">تسجيل جديد</h3>
+    <p>سجّل بياناتك ليتواصل معك المكتب، ولتصلك تحديثات الضرائب والإصدارات الجديدة.</p>
+    <form id="registerForm" autocomplete="off">
+      <div class="form-group"><label for="rg-name">الاسم</label><input id="rg-name" name="name" type="text" required></div>
+      <div class="form-row">
+        <div class="form-group"><label for="rg-phone">رقم الهاتف</label><input id="rg-phone" name="phone" type="tel" required dir="ltr" pattern="[0-9+ ]{8,15}"></div>
+        <div class="form-group"><label for="rg-email">البريد الإلكتروني</label><input id="rg-email" name="email" type="email" dir="ltr"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="rg-job">الصفة</label><select id="rg-job" name="job"><option>صاحب عمل أو شركة</option><option>محاسب</option><option>محامٍ</option><option>طالب أو حديث تخرج</option><option>أخرى</option></select></div>
+        <div class="form-group"><label for="rg-gov">المحافظة</label><input id="rg-gov" name="gov" type="text"></div>
+      </div>
+      <div class="form-group"><label for="rg-note">ما الذي تحتاجه؟ <span class="muted">(اختياري)</span></label><textarea id="rg-note" name="note" style="min-height:80px"></textarea></div>
+      <div class="form-error" id="rgError"></div>
+      <button class="btn btn-primary full-btn" type="submit">تسجيل</button>
+      <p class="form-note">تُستخدم بياناتك للتواصل معك فقط، ولا تُشارك مع أي جهة.</p>
     </form>
+    <div class="ok"><b>تم التسجيل</b><p class="muted">شكرًا لك، سيتواصل معك المكتب.</p></div>
   </div>
 </div>
-
+<script src="config.js"></script>
 <script src="main.js"></script>
 <script src="extras.js"></script>
 </body>

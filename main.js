@@ -1,9 +1,9 @@
+/* مكتب محمود الباز قابيل · السلوك العام للموقع */
 (function(){
 'use strict';
 
-const ADMIN_USER = 'admin';
-const ADMIN_PASS = 'Aa@123456';
-const AUTH_KEY = 'corp_admin_auth';
+const CFG = window.SITE_CONFIG || {};
+const API = (CFG.API || '').trim();
 const ART_KEY = 'corp_articles';
 
 const DEFAULT_ARTICLES = [
@@ -15,239 +15,218 @@ const DEFAULT_ARTICLES = [
   {id:6,title:'دليل المبتدئين في الاستيراد والتصدير 2026',category:'استيراد وتصدير',status:'published',date:'2025-12-15',image:'',excerpt:'كل ما تحتاج معرفته لبدء نشاط الاستيراد والتصدير: الإجراءات الجمركية والمستندات والضرائب.',content:'الدخول إلى عالم الاستيراد والتصدير يتطلب فهم الإجراءات والمتطلبات.\n\nأولاً: القيد في سجل المستوردين أو المصدرين.\n\nثانياً: استخراج البطاقة الاستيرادية وتحديد الفئة.\n\nثالثاً: التعرف على الرسوم الجمركية والضريبة على القيمة المضافة للسلع المستوردة.\n\nرابعاً: إعداد المستندات: الفاتورة التجارية، بوليصة الشحن، شهادة المنشأ.'}
 ];
 
-const CAT_ICONS = {'ضرائب':'fa-file-invoice-dollar','الفاتورة الإلكترونية':'fa-receipt','تأسيس شركات':'fa-building-columns','دراسات جدوى':'fa-chart-line','استيراد وتصدير':'fa-ship','محاسبة':'fa-calculator','عام':'fa-newspaper'};
-
-function getArticles(){
-  let stored = [];
-  try{ stored = JSON.parse(localStorage.getItem(ART_KEY) || '[]'); }catch(e){ stored = []; }
-  const list = stored.length ? stored : DEFAULT_ARTICLES;
+function esc(s){ const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+function fmtDate(iso){
+  try{ return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn',{year:'numeric',month:'long',day:'numeric'}); }
+  catch(e){ return iso; }
+}
+function published(list){
   return list.filter(a => a.status === 'published').sort((a,b) => new Date(b.date) - new Date(a.date));
 }
-
-function fmtDate(iso){
-  try{ return new Date(iso).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}); }
-  catch(e){ return iso; }
+function localArticles(){
+  let stored = [];
+  try{ stored = JSON.parse(localStorage.getItem(ART_KEY) || '[]'); }catch(e){ stored = []; }
+  return stored.length ? stored : DEFAULT_ARTICLES;
+}
+/* المقالات من قاعدة البيانات (Google Sheet) إن كانت مربوطة، وإلا المقالات المضمنة */
+async function getArticles(){
+  if(API){
+    try{
+      const r = await fetch(API + '?action=articles', {cache:'no-store'});
+      const j = await r.json();
+      if(j && j.ok && Array.isArray(j.articles) && j.articles.length) return published(j.articles);
+    }catch(e){}
+  }
+  return published(localArticles());
 }
 
 function articleCard(a){
-  const icon = CAT_ICONS[a.category] || 'fa-newspaper';
-  const thumb = a.image ? `<img src="${a.image}" alt="${a.title}" loading="lazy">` : `<div class="ph"><i class="fa-solid ${icon}"></i></div>`;
+  const thumb = a.image ? `<div class="article-thumb"><img src="${esc(a.image)}" alt="" loading="lazy"></div>` : '';
   return `<article class="article-card reveal">
-    <div class="article-thumb">${thumb}</div>
-    <div class="article-body">
-      <div class="article-meta"><span class="tag">${a.category}</span><span><i class="fa-regular fa-calendar"></i> ${fmtDate(a.date)}</span></div>
-      <h3><a href="articles.html#${a.id}">${a.title}</a></h3>
-      <p class="article-ex">${a.excerpt}</p>
-      <button class="article-more" data-open="${a.id}">اقرأ المزيد <i class="fa-solid fa-arrow-left"></i></button>
-    </div>
+    ${thumb}
+    <div class="article-meta"><span class="tag">${esc(a.category)}</span><span class="dot"></span><time datetime="${esc(a.date)}">${fmtDate(a.date)}</time></div>
+    <h3><a href="articles.html#${esc(a.id)}">${esc(a.title)}</a></h3>
+    <p class="article-ex">${esc(a.excerpt)}</p>
+    <button class="article-more" data-open="${esc(a.id)}">قراءة المقال</button>
   </article>`;
 }
 
-const homeGrid = document.getElementById('homeArticles');
-if(homeGrid){
-  homeGrid.innerHTML = getArticles().slice(0,3).map(articleCard).join('');
-  observeReveals(homeGrid);
-}
-
-const fullGrid = document.getElementById('articlesGrid');
-if(fullGrid){
-  let allList = getArticles();
-  let activeCat = 'الكل';
-  let searchTerm = '';
-
-  function renderList(){
-    let list = allList;
-    if(activeCat !== 'الكل') list = list.filter(a => a.category === activeCat);
-    if(searchTerm) list = list.filter(a => (a.title + a.excerpt).includes(searchTerm));
-    if(!list.length){
-      fullGrid.innerHTML = `<div class="no-results" style="grid-column:1/-1"><i class="fa-regular fa-folder-open"></i><b>لا توجد مقالات مطابقة</b><span>جرّب كلمة بحث أخرى أو تصنيفاً مختلفاً</span></div>`;
-    } else {
-      fullGrid.innerHTML = list.map(articleCard).join('');
-    }
-    observeReveals(fullGrid);
-    bindOpenButtons(fullGrid);
-  }
-
-  const catsWrap = document.getElementById('catFilters');
-  if(catsWrap){
-    const cats = ['الكل', ...new Set(allList.map(a => a.category))];
-    catsWrap.innerHTML = cats.map(c => `<button class="cat-btn ${c==='الكل'?'active':''}" data-cat="${c}">${c}</button>`).join('');
-    catsWrap.addEventListener('click', e => {
-      const btn = e.target.closest('.cat-btn');
-      if(!btn) return;
-      activeCat = btn.dataset.cat;
-      catsWrap.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b===btn));
-      renderList();
-    });
-  }
-
-  const searchInput = document.getElementById('articleSearch');
-  if(searchInput){
-    searchInput.addEventListener('input', () => { searchTerm = searchInput.value.trim(); renderList(); });
-  }
-
-  renderList();
-
-  const hashId = parseInt(location.hash.replace('#',''), 10);
-  if(hashId) setTimeout(() => openArticle(hashId, allList), 400);
-}
-
-function openArticle(id, list){
-  const a = (list || getArticles()).find(x => x.id == id);
+let ARTICLES = [];
+function openArticle(id){
+  const a = ARTICLES.find(x => String(x.id) === String(id));
   if(!a) return;
   let modal = document.getElementById('articleModal');
   if(!modal){
     modal = document.createElement('div');
     modal.className = 'modal-overlay';
     modal.id = 'articleModal';
-    modal.innerHTML = `<div class="modal-box article-modal-box">
-        <button class="modal-close" id="amClose"><i class="fa-solid fa-xmark"></i></button>
-        <div id="amBody"></div>
-      </div>`;
+    modal.innerHTML = `<div class="modal-box article-modal-box" role="dialog" aria-modal="true"><button class="modal-close" id="amClose" aria-label="إغلاق">&times;</button><div id="amBody"></div></div>`;
     document.body.appendChild(modal);
-    modal.addEventListener('click', e => { if(e.target === modal || e.target.closest('#amClose')) modal.classList.remove('show'); });
+    modal.addEventListener('click', e => { if(e.target === modal || e.target.closest('#amClose')) closeModal(modal); });
   }
   modal.querySelector('#amBody').innerHTML = `
-    <span class="am-tag">${a.category}</span>
-    <div class="am-date"><i class="fa-regular fa-calendar"></i> ${fmtDate(a.date)}</div>
-    <h2>${a.title}</h2>
-    ${a.image ? `<img src="${a.image}" alt="${a.title}" style="border-radius:14px;margin-bottom:18px;">` : ''}
-    <div class="am-content">${a.content.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('')}</div>`;
-  modal.classList.add('show');
-  document.body.style.overflow = 'hidden';
+    <span class="am-tag">${esc(a.category)}</span>
+    <div class="am-date">${fmtDate(a.date)}</div>
+    <h2>${esc(a.title)}</h2>
+    ${a.image ? `<img src="${esc(a.image)}" alt="" style="margin-bottom:22px">` : ''}
+    <div class="am-content">${String(a.content || '').split('\n').map(p => p.trim() ? `<p>${esc(p)}</p>` : '').join('')}</div>`;
+  openModal(modal);
 }
 function bindOpenButtons(scope){
   (scope || document).querySelectorAll('[data-open]').forEach(btn => {
     btn.addEventListener('click', () => openArticle(btn.dataset.open));
   });
 }
-bindOpenButtons();
 
-const loginModal = document.getElementById('loginModal');
-const openLoginBtns = document.querySelectorAll('[data-open-login]');
-openLoginBtns.forEach(b => b.addEventListener('click', () => { loginModal.classList.add('show'); document.body.style.overflow='hidden'; }));
-const closeLogin = document.getElementById('closeLoginBtn');
-if(closeLogin) closeLogin.addEventListener('click', () => { loginModal.classList.remove('show'); document.body.style.overflow=''; });
-if(loginModal) loginModal.addEventListener('click', e => { if(e.target === loginModal){ loginModal.classList.remove('show'); document.body.style.overflow=''; } });
-
-const loginForm = document.getElementById('loginForm');
-if(loginForm){
-  loginForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const u = document.getElementById('loginUser').value.trim();
-    const p = document.getElementById('loginPass').value;
-    const err = document.getElementById('loginError');
-    if(u === ADMIN_USER && p === ADMIN_PASS){
-      localStorage.setItem(AUTH_KEY, '1');
-      err.textContent = '';
-      window.location.href = 'admin.html';
-    } else {
-      err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+const homeGrid = document.getElementById('homeArticles');
+const fullGrid = document.getElementById('articlesGrid');
+if(homeGrid || fullGrid){
+  getArticles().then(list => {
+    ARTICLES = list;
+    if(homeGrid){
+      homeGrid.innerHTML = list.slice(0,3).map(articleCard).join('');
+      observeReveals(homeGrid); bindOpenButtons(homeGrid);
+    }
+    if(fullGrid){
+      let activeCat = 'الكل', term = '';
+      const render = () => {
+        let l = list;
+        if(activeCat !== 'الكل') l = l.filter(a => a.category === activeCat);
+        if(term) l = l.filter(a => (a.title + ' ' + a.excerpt).includes(term));
+        fullGrid.innerHTML = l.length ? l.map(articleCard).join('') : `<div class="no-results"><b>لا توجد مقالات مطابقة</b><span>جرّب كلمة بحث أخرى أو تصنيفًا مختلفًا.</span></div>`;
+        observeReveals(fullGrid); bindOpenButtons(fullGrid);
+      };
+      const cats = document.getElementById('catFilters');
+      if(cats){
+        cats.innerHTML = ['الكل', ...new Set(list.map(a => a.category))].map(c => `<button class="cat-btn${c==='الكل'?' active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+        cats.addEventListener('click', e => {
+          const b = e.target.closest('.cat-btn'); if(!b) return;
+          activeCat = b.dataset.cat;
+          cats.querySelectorAll('.cat-btn').forEach(x => x.classList.toggle('active', x === b));
+          render();
+        });
+      }
+      const search = document.getElementById('articleSearch');
+      if(search) search.addEventListener('input', () => { term = search.value.trim(); render(); });
+      render();
+      const hashId = location.hash.replace('#','');
+      if(hashId) setTimeout(() => openArticle(hashId), 300);
     }
   });
 }
 
+/* ---------- النوافذ ---------- */
+function openModal(m){ m.classList.add('show'); m.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; }
+function closeModal(m){ m.classList.remove('show'); m.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') document.querySelectorAll('.modal-overlay.show').forEach(closeModal);
+});
+
+/* ---------- التسجيل الجديد ---------- */
+const reg = document.getElementById('registerModal');
+if(reg){
+  const box = reg.querySelector('.modal-box');
+  document.querySelectorAll('[data-open-register]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); box.classList.remove('done'); openModal(reg);
+    setTimeout(() => { const f = reg.querySelector('input'); if(f) f.focus(); }, 80);
+  }));
+  reg.addEventListener('click', e => { if(e.target === reg || e.target.closest('[data-close-register]')) closeModal(reg); });
+  const form = document.getElementById('registerForm');
+  const err = document.getElementById('rgError');
+  if(location.hash === '#register'){ setTimeout(() => { box.classList.remove('done'); openModal(reg); }, 300); }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.textContent = '';
+    const data = Object.fromEntries(new FormData(form).entries());
+    const btn = form.querySelector('button[type=submit]');
+    if(!API){
+      err.textContent = 'التسجيل غير متاح حاليًا. يمكنك التواصل معنا على واتساب ' + '01067777481' + '.';
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'جارٍ الإرسال…';
+    try{
+      const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'register', ...data, page: location.pathname.split('/').pop() || 'index.html'})});
+      const j = await r.json();
+      if(!j.ok) throw new Error(j.error || 'failed');
+      form.reset(); box.classList.add('done');
+    }catch(ex){
+      err.textContent = 'تعذر إرسال البيانات الآن. حاول مرة أخرى أو راسلنا على واتساب.';
+    }finally{
+      btn.disabled = false; btn.textContent = 'تسجيل';
+    }
+  });
+}
+
+/* ---------- الهيدر والقائمة ---------- */
 const header = document.getElementById('siteHeader');
-const progress = document.getElementById('scrollProgress');
 const toTop = document.getElementById('toTop');
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
-  const docH = document.documentElement.scrollHeight - window.innerHeight;
-  if(progress && docH > 0) progress.style.width = (y/docH*100) + '%';
-  if(header) header.classList.toggle('scrolled', y > 40);
-  if(toTop) toTop.classList.toggle('show', y > 550);
+  if(header) header.classList.toggle('scrolled', y > 30);
+  if(toTop) toTop.classList.toggle('show', y > 700);
 }, {passive:true});
-if(toTop) toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+if(toTop) toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 if(navToggle && navLinks){
-  navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('open');
-    navLinks.classList.toggle('open');
-  });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navToggle.classList.remove('open'); navLinks.classList.remove('open');
-  }));
+  const setOpen = v => { navToggle.classList.toggle('open', v); navLinks.classList.toggle('open', v); navToggle.setAttribute('aria-expanded', v); };
+  navToggle.addEventListener('click', () => setOpen(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
 }
 
-const cur = location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('.nav-links > a').forEach(a => {
-  if(a.getAttribute('href') === cur) a.classList.add('active');
-});
-
+/* ---------- ظهور العناصر ---------- */
 function observeReveals(scope){
-  const els = (scope || document).querySelectorAll('.reveal,.reveal-l,.reveal-r');
+  const els = (scope || document).querySelectorAll('.reveal:not(.in),.reveal-l:not(.in),.reveal-r:not(.in)');
   if(!('IntersectionObserver' in window)){ els.forEach(el => el.classList.add('in')); return; }
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, {threshold:.12, rootMargin:'0px 0px -30px 0px'});
+  }, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
   els.forEach(el => io.observe(el));
 }
+window.__observeReveals = observeReveals;
 observeReveals();
 
-const counters = document.querySelectorAll('.counter');
-if(counters.length){
-  const run = el => {
-    const target = +el.dataset.target, dur = 1600; let start = null;
-    const step = ts => {
-      if(!start) start = ts;
-      const p = Math.min((ts-start)/dur, 1);
-      el.textContent = Math.round(target * (1-Math.pow(1-p,3))).toLocaleString('ar-EG');
-      if(p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  if('IntersectionObserver' in window){
-    const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ run(en.target); io.unobserve(en.target); } }), {threshold:.5});
-    counters.forEach(c => io.observe(c));
-  } else counters.forEach(c => c.textContent = (+c.dataset.target).toLocaleString('ar-EG'));
-}
-
-const tTrack = document.getElementById('testiTrack');
-const tDots = document.getElementById('testiDots');
-if(tTrack && tDots){
-  const dots = tDots.querySelectorAll('.testi-dot');
-  let idx = 0, timer = null;
-  const go = i => {
-    idx = (i + dots.length) % dots.length;
-    tTrack.style.transform = `translateX(${idx * 100}%)`;
-    dots.forEach((d,di) => d.classList.toggle('active', di === idx));
-  };
-  const auto = () => { if(timer) clearInterval(timer); timer = setInterval(() => go(idx+1), 5500); };
-  dots.forEach((d,i) => d.addEventListener('click', () => { go(i); auto(); }));
-  auto();
-}
-
-const strip = document.querySelector('.strip-track');
-if(strip) strip.innerHTML += strip.innerHTML;
-
-document.querySelectorAll('.faq-item').forEach(item => {
-  const btn = item.querySelector('.faq-q');
-  const ans = item.querySelector('.faq-a');
-  if(!btn || !ans) return;
-  btn.addEventListener('click', () => {
-    const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(el => {
-      el.classList.remove('open');
-      const a = el.querySelector('.faq-a'); if(a) a.style.maxHeight = '0';
+/* ---------- الأسئلة ---------- */
+function bindFaq(scope){
+  (scope || document).querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q'), ans = item.querySelector('.faq-a');
+    if(!btn || !ans || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      const wrap = item.parentElement, isOpen = item.classList.contains('open');
+      wrap.querySelectorAll('.faq-item').forEach(el => {
+        el.classList.remove('open'); const a = el.querySelector('.faq-a'); if(a) a.style.maxHeight = '0';
+        const q = el.querySelector('.faq-q'); if(q) q.setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){ item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; btn.setAttribute('aria-expanded','true'); }
     });
-    if(!isOpen){ item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
   });
-});
+}
+window.__bindFaq = bindFaq;
+bindFaq();
+
+/* ---------- نماذج واتساب ---------- */
+function waOpen(num, text){ window.open(`https://wa.me/${num}?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); }
 
 const contactForm = document.getElementById('contactForm');
 if(contactForm){
   contactForm.addEventListener('submit', e => {
     e.preventDefault();
-    const name = contactForm.querySelector('[name=name]').value;
-    const phone = contactForm.querySelector('[name=phone]').value;
-    const service = contactForm.querySelector('[name=service]').value;
-    const msg = contactForm.querySelector('[name=msg]').value;
-    const text = encodeURIComponent(`مرحباً، أنا ${name}\nرقم الهاتف: ${phone}\nالخدمة المطلوبة: ${service}\n\n${msg}`);
-    window.open(`https://wa.me/201067777481?text=${text}`, '_blank');
+    const f = Object.fromEntries(new FormData(contactForm).entries());
+    waOpen('201067777481', `السلام عليكم،\nالاسم: ${f.name}\nالهاتف: ${f.phone}\nالخدمة: ${f.service}\n\n${f.msg}`);
     contactForm.reset();
-    alert('شكراً لتواصلك! سيتم فتح واتساب لإرسال رسالتك مباشرة.');
+  });
+}
+
+const orderForm = document.getElementById('bookOrderForm');
+if(orderForm){
+  orderForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(orderForm).entries());
+    let t = `السلام عليكم، أريد حجز نسخة من كتاب «موسوعة الضرائب المصرية».\nالاسم: ${f.name}\nالهاتف: ${f.phone}\nالمحافظة: ${f.gov}\nنوع الغلاف: ${f.cover}\nعدد النسخ: ${f.qty}`;
+    if(f.note && f.note.trim()) t += `\nملاحظات: ${f.note.trim()}`;
+    waOpen(orderForm.dataset.wa || '201034005030', t);
   });
 }
 

@@ -3,279 +3,277 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="محمود الباز قابيل - محاسب ومراجع قانوني وخبير ضرائب. تأسيس شركات، ضرائب، مراجعة، دراسات جدوى، فاتورة إلكترونية."/>
+<title>محمود الباز قابيل | محاسب ومراجع قانوني وخبير ضرائب</title>
+<meta name="description" content="مكتب محمود الباز قابيل، محاسب ومراجع قانوني وخبير ضرائب بالإسماعيلية والشرقية: مراجعة الحسابات، المنازعات الضريبية، اعتماد القوائم المالية، تأسيس الشركات ودراسات الجدوى."/>
 <meta name="author" content="محمود الباز قابيل"/>
-<link rel="icon" type="image/png" href="icon-64.png"/>
+<meta name="theme-color" content="#0E1B2C"/>
+<link rel="icon" type="image/svg+xml" href="logo.svg"/>
+<link rel="icon" type="image/png" href="icon-64.png" sizes="64x64"/>
 <link rel="apple-touch-icon" href="icon-192.png"/>
 <link rel="manifest" href="manifest.webmanifest.json"/>
-<meta name="theme-color" content="#0E1B2C"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="style.css"/>
-<title>محمود الباز قابيل | محاسب ومراجع قانوني وخبير ضرائب</title>
 </head>
 <body>
-
-<div class="scroll-progress" id="scrollProgress"></div>
-
 <div class="topbar">
-  <div class="container topbar-inner">
-    <div class="topbar-info">
-      <a href="tel:+201100811408"><i class="fa-solid fa-phone"></i> 01100811408</a>
-      <a href="https://wa.me/201067777481" class="hide-s"><i class="fa-brands fa-whatsapp"></i> 01067777481</a>
-      <span class="d-none-m hide-s"><i class="fa-solid fa-clock"></i> السبت - الخميس: 9 ص - 5 م</span>
+  <div class="container">
+    <div class="tb-group tb-loc">
+      <span>الإسماعيلية · الشرقية</span>
+      <span class="sep hide-s"></span>
+      <span class="hide-s">السبت إلى الخميس، 9 ص إلى 5 م</span>
     </div>
-    <div class="topbar-links">
-      <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://wa.me/201067777481" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
-      <a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank" aria-label="لينكدإن"><i class="fa-brands fa-linkedin-in"></i></a>
-      <span class="topbar-sep"></span>
-      <button class="admin-link" data-open-login><i class="fa-solid fa-user-shield"></i> دخول الإدارة</button>
+    <div class="tb-group">
+      <a href="tel:+201100811408" class="num">01100811408</a>
+      <span class="sep hide-s"></span>
+      <a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="num hide-s">01067777481</a>
+      <span class="sep"></span>
+      <span class="tb-auth"><a href="admin.html">تسجيل الدخول</a><button type="button" data-open-register>تسجيل جديد</button></span>
     </div>
   </div>
 </div>
-
 <header class="site-header" id="siteHeader">
   <div class="container nav-inner">
-    <a href="index.html" class="brand">
-      <img class="brand-logo" src="logo.png" alt="شعار محمود الباز قابيل" onerror="this.className='brand-diamond';this.removeAttribute('src');this.alt=''"/>
-      <div class="brand-text"><strong>محمود الباز قابيل</strong><span>محاسب ومراجع قانوني وخبير ضرائب</span></div>
+    <a href="index.html" class="brand" aria-label="مكتب محمود الباز قابيل، الصفحة الرئيسية">
+      <img class="brand-logo" src="logo.svg" alt="" width="25" height="62"/>
+      <span class="brand-text"><strong>محمود الباز قابيل</strong><span>محاسب ومراجع قانوني · خبير ضرائب</span></span>
     </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html">الرئيسية</a>
-      <a href="services.html">خدماتنا</a>
-      <a href="tools.html">الأدوات الذكية</a>
+    <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="services.html">الخدمات</a>
+      <a href="book.html">موسوعة الضرائب</a>
       <a href="articles.html">المقالات</a>
-      <a href="about.html">من نحن</a>
-      <a href="contact.html">تواصل معنا</a>
-      <a href="contact.html" class="nav-cta">احجز استشارة</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="about.html">عن المكتب</a>
+      <a href="contact.html">التواصل</a>
+      <a href="contact.html" class="nav-cta">طلب استشارة</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
+<main>
 <section class="hero">
-  <div class="hero-glow"></div>
-  <div class="container">
-    <div>
-      <span class="hero-badge reveal"><span class="dot"></span> محاسب ومراجع قانوني وخبير ضرائب معتمد</span>
-      <h1 class="reveal d1">خبرة محاسبية وضريبية <span class="hl">تصنع الفارق</span> لنجاح أعمالك</h1>
-      <p class="lead reveal d2">مكتب محاسبة ومراجعة قانونية معتمد يخدم الشركات والمستثمرين وأصحاب الأعمال منذ أكثر من 15 عاماً — من تأسيس الشركات وحتى الإقرارات الضريبية ودراسات الجدوى.</p>
-      <div class="hero-actions reveal d3">
-        <a href="contact.html" class="btn btn-navy"><i class="fa-solid fa-calendar-check"></i> احجز استشارة مجانية</a>
-        <a href="services.html" class="btn btn-outline">استكشف خدماتنا <i class="fa-solid fa-arrow-left"></i></a>
-      </div>
-      <div class="hero-mini-stats reveal d4">
-        <div class="hm-stat"><b>+<span class="counter" data-target="15">0</span></b><span>عاماً من الخبرة</span></div>
-        <div class="hm-stat"><b>+<span class="counter" data-target="1500">0</span></b><span>عميل يثق بنا</span></div>
-        <div class="hm-stat"><b><span class="counter" data-target="8">0</span></b><span>خدمات متكاملة</span></div>
-      </div>
+  <div class="hero-text">
+    <span class="eyebrow">مكتب محاسبة ومراجعة قانونية</span>
+    <h1 class="h-display">المراجعة القانونية <em>والمنازعات الضريبية</em></h1>
+    <p class="lead">مكتب محمود الباز قابيل، محاسب ومراجع قانوني وخبير ضرائب. نراجع القوائم المالية ونعتمدها، ونتولى ملفات الفحص والطعن أمام اللجان الداخلية ولجان الطعن، إلى جانب تأسيس الشركات والإقرارات ودراسات الجدوى.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn btn-primary">طلب استشارة</a>
+      <a href="services.html" class="btn btn-line">خدمات المكتب</a>
     </div>
-    <div class="hero-visual reveal-l">
-      <img class="hero-logo" src="logo-light.png" alt="" aria-hidden="true"/>
-      <div class="rings"><i></i><i></i><i></i><i></i></div>
-      <div class="hero-core">
-        <div class="big">+15</div>
-        <div class="sub">عاماً من الخبرة</div>
-      </div>
-      <div class="float-card fc-1"><i class="fa-solid fa-shield-halved"></i><div><b>اعتماد مهني كامل</b><span>محاسب ومراجع قانوني</span></div></div>
-      <div class="float-card fc-2"><i class="fa-solid fa-medal"></i><div><b>+1500 عميل</b><span>شركات وأفراد</span></div></div>
-      <div class="float-card fc-3"><i class="fa-solid fa-scale-balanced"></i><div><b>خبير ضرائب</b><span>معتمد رسمياً</span></div></div>
+    <div class="hero-facts">
+      <div><b>قيد رقم <span class="num">44887</span></b><span>سجل المحاسبين والمراجعين</span></div>
+      <div><b>فرعان</b><span>الإسماعيلية والشرقية</span></div>
+      <div><b>منذ <span class="num">2015</span></b><span>في مهنة المحاسبة والمراجعة</span></div>
     </div>
   </div>
-  <div class="hero-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C360,80 1080,0 1440,45 L1440,70 L0,70 Z" fill="#ffffff"/></svg></div>
-</section>
-
-<div class="strip">
-  <div class="strip-track">
-    <span class="chip"><i class="fa-solid fa-store"></i> التجارة</span>
-    <span class="chip"><i class="fa-solid fa-industry"></i> الصناعة</span>
-    <span class="chip"><i class="fa-solid fa-helmet-safety"></i> المقاولات</span>
-    <span class="chip"><i class="fa-solid fa-ship"></i> الاستيراد والتصدير</span>
-    <span class="chip"><i class="fa-solid fa-building"></i> العقارات</span>
-    <span class="chip"><i class="fa-solid fa-stethoscope"></i> الخدمات الطبية</span>
-    <span class="chip"><i class="fa-solid fa-utensils"></i> المطاعم</span>
-    <span class="chip"><i class="fa-solid fa-user-tie"></i> الأنشطة المهنية</span>
-  </div>
-</div>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="sec-tag">خدماتنا</div>
-      <h2>حلول متكاملة من <em>التأسيس</em> حتى <em>النمو</em></h2>
-      <p>ثماني خدمات مهنية تغطي كل احتياجات شركتك وفق معايير المحاسبة والمراجعة المصرية والدولية.</p>
-    </div>
-    <div class="grid-4">
-      <a href="service.html?s=setup" class="svc-card reveal"><div class="svc-ico"><i class="fa-solid fa-building-columns"></i></div><h3>تأسيس الشركات</h3><p>تأسيس جميع أنواع الشركات وإنهاء السجلات التجارية والبطاقات الضريبية.</p><span class="svc-link">التفاصيل <i class="fa-solid fa-arrow-left"></i></span></a>
-      <a href="service.html?s=tax" class="svc-card reveal d1"><div class="svc-ico"><i class="fa-solid fa-file-invoice-dollar"></i></div><h3>الضرائب</h3><p>إقرارات ضريبة الدخل والقيمة المضافة والتمثيل أمام مصلحة الضرائب.</p><span class="svc-link">التفاصيل <i class="fa-solid fa-arrow-left"></i></span></a>
-      <a href="service.html?s=feasibility" class="svc-card reveal d2"><div class="svc-ico"><i class="fa-solid fa-chart-line"></i></div><h3>دراسات الجدوى</h3><p>دراسات اقتصادية ومالية متكاملة لدعم قرارات الاستثمار والتمويل.</p><span class="svc-link">التفاصيل <i class="fa-solid fa-arrow-left"></i></span></a>
-      <a href="service.html?s=audit" class="svc-card reveal d3"><div class="svc-ico"><i class="fa-solid fa-magnifying-glass-chart"></i></div><h3>مراجعة الحسابات</h3><p>مراجعة قانونية للقوائم المالية وفق المعايير المصرية والدولية.</p><span class="svc-link">التفاصيل <i class="fa-solid fa-arrow-left"></i></span></a>
-    </div>
-    <div class="center-wrap reveal"><a href="services.html" class="btn btn-dark">عرض جميع الخدمات <i class="fa-solid fa-arrow-left"></i></a></div>
-  </div>
-</section>
-
-<section class="section section-gray">
-  <div class="container">
-    <div class="why-grid">
-      <div class="why-visual reveal-r">
-        <span class="wv-tag"><i class="fa-solid fa-star"></i> لماذا يثق بنا عملاؤنا</span>
-        <div class="wv-list">
-          <div class="wv-item"><i class="fa-solid fa-award"></i><div><b>اعتماد مهني رسمي</b><span>محاسب ومراجع قانوني وخبير ضرائب معتمد</span></div></div>
-          <div class="wv-item"><i class="fa-solid fa-clock"></i><div><b>متابعة على مدار العام</b><span>مرافقة دائمة في كل استحقاق ضريبي</span></div></div>
-          <div class="wv-item"><i class="fa-solid fa-lock"></i><div><b>سرية تامة</b><span>حفظ كامل لخصوصية بيانات عملائنا</span></div></div>
-          <div class="wv-item"><i class="fa-solid fa-map-location-dot"></i><div><b>تغطية شاملة</b><span>نخدم عملاءنا في جميع أنحاء الجمهورية</span></div></div>
-        </div>
-      </div>
-      <div class="why-content reveal-l">
-        <div class="sec-tag">لماذا نحن</div>
-        <h2>خبرة أكاديمية وعملية <em>تحمي أموالك</em> وتدعم قراراتك</h2>
-        <p>نجمع بين العمق الأكاديمي والممارسة المهنية اليومية في السوق المصري لنقدّم حلولاً دقيقة تلتزم بالقانون وتحقق أفضل وضع ضريبي ومالي ممكن.</p>
-        <ul class="why-list">
-          <li><span class="chk"><i class="fa-solid fa-check"></i></span><div><b>التزام كامل بالمعايير</b><span>عمل وفق معايير المحاسبة والمراجعة المصرية والدولية.</span></div></li>
-          <li><span class="chk"><i class="fa-solid fa-check"></i></span><div><b>مواكبة الفاتورة الإلكترونية</b><span>دعم كامل لمنظومة الفاتورة والإيصال الإلكتروني.</span></div></li>
-          <li><span class="chk"><i class="fa-solid fa-check"></i></span><div><b>سرية تامة واحترافية</b><span>تعامل مهني يحفظ خصوصية بيانات عملائنا.</span></div></li>
-          <li><span class="chk"><i class="fa-solid fa-check"></i></span><div><b>متابعة على مدار العام</b><span>نرافقك في كل استحقاق ضريبي ومالي طوال السنة.</span></div></li>
-        </ul>
-        <a href="about.html" class="btn btn-dark">تعرف علينا أكثر <i class="fa-solid fa-arrow-left"></i></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="stats-band">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="stat-item reveal"><div class="num"><span class="counter" data-target="15">0</span><small>+</small></div><div class="lbl">عاماً من الخبرة المهنية</div></div>
-      <div class="stat-item reveal d1"><div class="num"><span class="counter" data-target="1500">0</span><small>+</small></div><div class="lbl">عميل من الشركات والأفراد</div></div>
-      <div class="stat-item reveal d2"><div class="num"><span class="counter" data-target="8">0</span></div><div class="lbl">خدمات مهنية متكاملة</div></div>
-      <div class="stat-item reveal d3"><div class="num"><span class="counter" data-target="365">0</span></div><div class="lbl">يوماً من المتابعة سنوياً</div></div>
-    </div>
-  </div>
+  <figure class="hero-panel">
+    <img src="logo-light.svg" alt="شعار محمود الباز قابيل" width="190" height="470"/>
+    <figcaption>MAHMOUD ELBAZ KABIL · CPA &amp; LEGAL AUDITOR</figcaption>
+  </figure>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal">
-      <div class="sec-tag">كيف نعمل</div>
-      <h2>رحلة عملك معنا في <em>أربع خطوات</em></h2>
-      <p>منهجية واضحة تضمن لك الشفافية والدقة من أول اتصال وحتى تسليم النتائج.</p>
+    <div class="sec-head">
+      <div><span class="eyebrow">مجالات العمل</span><h2 class="h-section">ثماني خدمات، تخصصنا الرئيسي فيها المراجعة والمنازعات الضريبية</h2></div>
+      <p class="lead">كل خدمة لها صفحة توضح نطاق العمل والمستندات المطلوبة وخطوات التنفيذ.</p>
     </div>
-    <div class="steps-grid" style="padding-top:44px;">
-      <div class="step-card reveal"><div class="step-num">١</div><h3>استشارة أولية</h3><p>نستمع لاحتياجاتك ونحدد وضعك الضريبي والمحاسبي بدقة.</p></div>
-      <div class="step-card reveal d1"><div class="step-num">٢</div><h3>دراسة وتخطيط</h3><p>خطة عمل واضحة بالمستندات والجدول الزمني والتكلفة.</p></div>
-      <div class="step-card reveal d2"><div class="step-num">٣</div><h3>تنفيذ ومتابعة</h3><p>ننفذ الأعمال ونتابع مع الجهات الرسمية حتى الإنهاء.</p></div>
-      <div class="step-card reveal d3"><div class="step-num">٤</div><h3>تسليم ودعم مستمر</h3><p>نسلّمك النتائج ونظل معك للمتابعة طوال العام.</p></div>
-    </div>
+    <div class="practice featured"><a href="service.html?s=audit" class="reveal">
+      <span class="idx">01</span>
+      <div><h3>مراجعة الحسابات</h3><p>مراجعة قانونية للقوائم المالية وفق معايير المراجعة المصرية، وإصدار تقرير مراقب الحسابات.</p></div>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    </a><a href="service.html?s=tax" class="reveal">
+      <span class="idx">02</span>
+      <div><h3>الضرائب والمنازعات الضريبية</h3><p>الإقرارات، والفحص، والطعن على الربط أمام اللجان الداخلية ولجان الطعن والقضاء.</p></div>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    </a><a href="service.html?s=reports" class="reveal">
+      <span class="idx">03</span>
+      <div><h3>اعتماد القوائم المالية</h3><p>إعداد القوائم المالية والإفصاحات واعتمادها لتقديمها إلى البنوك والجهات الرسمية.</p></div>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    </a><a href="service.html?s=setup" class="reveal">
+      <span class="idx">04</span>
+      <div><h3>تأسيس الشركات</h3><p>اختيار الشكل القانوني، وإعداد العقود، واستخراج السجل التجاري والبطاقة الضريبية.</p></div>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    </a><a href="service.html?s=feasibility" class="reveal">
+      <span class="idx">05</span>
+      <div><h3>دراسات الجدوى</h3><p>دراسات سوقية وفنية ومالية بمؤشرات تقييم واضحة، صالحة للتقديم إلى جهات التمويل.</p></div>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    </a><a href="service.html?s=import" class="reveal">
+      <span class="idx">06</span>
+      <div><h3>حلول الاستيراد</h3><p>القيد في سجل المستوردين، والبطاقة الاستيرادية، وحساب التكلفة الكاملة للشحنة.</p></div>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    </a><a href="service.html?s=books" class="reveal">
+      <span class="idx">07</span>
+      <div><h3>إمساك الدفاتر</h3><p>قيد العمليات وترحيلها، والمطابقات البنكية، وتقارير شهرية للإدارة.</p></div>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    </a><a href="service.html?s=consult" class="reveal">
+      <span class="idx">08</span>
+      <div><h3>الاستشارات الضريبية والمحاسبية</h3><p>رأي مهني مكتوب في المعالجات الضريبية للعقود والعمليات وقبل الفحص.</p></div>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+    </a></div>
   </div>
 </section>
 
-<section class="section section-gray">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="sec-tag">آراء عملائنا</div>
-      <h2>ثقة نعتز بها <em>ونحافظ عليها</em></h2>
-    </div>
-    <div class="testi-wrap reveal">
-      <div class="testi-view">
-        <div class="testi-track" id="testiTrack">
-          <div class="testi-card"><div class="q-ico"><i class="fa-solid fa-quote-right"></i></div><div class="testi-stars">★★★★★</div><p>تعامل راقٍ ومتابعة مستمرة طوال العام. ساعدونا في تنظيم دفاترنا والتوافق مع منظومة الفاتورة الإلكترونية دون أي تعقيد.</p><b>شركة تجارية — الإسماعيلية</b><span>عميل منذ 5 سنوات</span></div>
-          <div class="testi-card"><div class="q-ico"><i class="fa-solid fa-quote-right"></i></div><div class="testi-stars">★★★★★</div><p>دراسة الجدوى التي أعدها المكتب كانت السبب المباشر في حصولنا على التمويل البنكي. دقة في الأرقام واحترافية في العرض.</p><b>مستثمر عقاري — منطقة القناة</b><span>مشروع تطوير عقاري</span></div>
-          <div class="testi-card"><div class="q-ico"><i class="fa-solid fa-quote-right"></i></div><div class="testi-stars">★★★★★</div><p>أنهوا إجراءات التأسيس والسجل التجاري والبطاقة الضريبية في وقت قياسي، وكانوا معنا خطوة بخطوة في أول إقرار ضريبي.</p><b>شركة استيراد وتصدير — الشرقية</b><span>تأسيس شركة جديدة</span></div>
-        </div>
-      </div>
-      <div class="testi-dots" id="testiDots">
-        <button class="testi-dot active" aria-label="1"></button>
-        <button class="testi-dot" aria-label="2"></button>
-        <button class="testi-dot" aria-label="3"></button>
+<section class="section book-band">
+  <div class="container book-feature">
+    <a href="book.html" class="book-cover reveal" aria-label="تفاصيل كتاب موسوعة الضرائب المصرية">
+      <img src="book-cover-sm.jpg" alt="غلاف كتاب موسوعة الضرائب المصرية" width="560" height="793" loading="lazy"/>
+    </a>
+    <div class="book-copy reveal">
+      <span class="eyebrow">صدر حديثًا · الطبعة الأولى <span class="num">2026</span></span>
+      <h2 class="h-section">موسوعة الضرائب المصرية</h2>
+      <p class="book-sub">دراسة موضوعية في ضوء التشريعات والأحكام والتعليمات حتى نوفمبر <span class="num">2026</span></p>
+      <p class="muted">تجمع في كل موضوع النص القانوني واللائحة والتعليمات وأحكام القضاء وقرارات لجان الطعن، مع أمثلة محلولة وصيغ جاهزة للتطبيق. مرتبة حسب الموضوع لا حسب القانون.</p>
+      <ul class="book-facts">
+        <li><b class="num">464</b><span>صفحة</span></li>
+        <li><b class="num">16</b><span>بابًا</span></li>
+        <li><b class="num">7</b><span>ملاحق وفهارس</span></li>
+        <li><b>دار العلوم</b><span>للنشر والتوزيع</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a href="book.html#order" class="btn btn-primary">اطلب نسختك</a>
+        <a href="book.html" class="btn btn-line">تفاصيل الكتاب ومحتوياته</a>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">عن المكتب</span>
+      <h2 class="h-section">ممارسة مهنية تقوم على المراجعة القانونية والمنازعات الضريبية</h2>
+      <div class="prose" style="margin-top:22px">
+        <p>بدأ محمود الباز قابيل العمل في المهنة سنة <span class="num">2015</span> في مكاتب المحاسبة والمراجعة، ثم أسس مكتبه الخاص بفرعيه في الإسماعيلية والشرقية.</p>
+        <p>يتولى المكتب <strong>المراجعة القانونية للقوائم المالية</strong> و<strong>المنازعات الضريبية</strong> مع المصلحة أمام اللجان الداخلية ولجان الطعن، ويخدم عملاءه في الإسماعيلية والشرقية ومنطقة القناة.</p>
+      </div>
+      <a href="about.html" class="link-arrow">المزيد عن المكتب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    </div>
+    <ul class="cred reveal">
+      <li><span>الصفة</span><b>محاسب ومراجع قانوني، خبير ضرائب</b></li>
+      <li><span>القيد</span><b>سجل المحاسبين والمراجعين بوزارة المالية، رقم <span class="num">44887</span></b></li>
+      <li><span>الدراسة</span><b>دراسات عليا في المحاسبة والمراجعة، كلية التجارة، جامعة قناة السويس</b></li>
+      <li><span>العضويات</span><b>جمعية الضرائب المصرية، الجمعية المصرية للمالية العامة والضرائب، جمعية التشريع الضريبي</b></li>
+      <li><span>المؤلفات</span><b><a href="book.html">موسوعة الضرائب المصرية</a>، دار العلوم، <span class="num">2026</span></b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section bg-ink">
   <div class="container">
-    <div class="section-head reveal">
-      <div class="sec-tag">مدونتنا</div>
-      <h2>أحدث <em>المقالات</em> والتحديثات</h2>
-      <p>متابعة أولاً بأول لآخر القرارات والقوانين الضريبية والمحاسبية في مصر.</p>
+    <div class="sec-head">
+      <div><span class="eyebrow">طريقة العمل</span><h2 class="h-section">من الجلسة الأولى حتى التسليم</h2></div>
+      <p class="lead">نطاق العمل والأتعاب يُتفق عليهما كتابةً قبل البدء.</p>
+    </div>
+    <ol class="steps"><li class="reveal"><span class="n">01</span><h3>الجلسة الأولى</h3><p>نراجع المستندات المتاحة ونحدد المطلوب بدقة، سواء كان مراجعة أو إقرارًا أو ملف نزاع.</p></li><li class="reveal"><span class="n">02</span><h3>عرض مكتوب</h3><p>نرسل نطاق العمل والمستندات المطلوبة والجدول الزمني والأتعاب قبل البدء.</p></li><li class="reveal"><span class="n">03</span><h3>التنفيذ</h3><p>ننجز العمل ونتابعه لدى مصلحة الضرائب واللجان والجهات المختصة حتى نهايته.</p></li><li class="reveal"><span class="n">04</span><h3>التسليم والمتابعة</h3><p>نسلم التقرير أو القرار مع مذكرة بما تم، ونتابع المواعيد القادمة.</p></li></ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="eyebrow">المقالات</span><h2 class="h-section">أحدث ما نُشر</h2></div>
+      <a href="articles.html" class="link-arrow" style="justify-self:end">كل المقالات <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </div>
     <div class="articles-grid" id="homeArticles"></div>
-    <div class="center-wrap reveal"><a href="articles.html" class="btn btn-outline-navy">جميع المقالات <i class="fa-solid fa-arrow-left"></i></a></div>
   </div>
 </section>
 
-<section class="section section-gray">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="sec-tag">الأسئلة الشائعة</div>
-      <h2>إجابات واضحة <em>قبل أن تسأل</em></h2>
+<section class="section bg-paper">
+  <div class="container split list-wide">
+    <div>
+      <span class="eyebrow">أسئلة متكررة</span>
+      <h2 class="h-section">قبل أن تتواصل معنا</h2>
     </div>
-    <div class="faq-wrap">
-      <div class="faq-item reveal"><button class="faq-q"><span>ما المستندات المطلوبة لتأسيس شركة جديدة؟</span><span class="fi"><i class="fa-solid fa-plus"></i></span></button><div class="faq-a"><div>تختلف حسب نوع الشركة، لكنها غالباً تشمل صور بطاقات الشركاء وعقد الإيجار أو الملكية وتحديد النشاط ورأس المال. نتولى إعداد كل الأوراق وإنهاء الإجراءات.</div></div></div>
-      <div class="faq-item reveal d1"><button class="faq-q"><span>هل التسجيل في منظومة الفاتورة الإلكترونية إلزامي؟</span><span class="fi"><i class="fa-solid fa-plus"></i></span></button><div class="faq-a"><div>نعم، أصبح إلزامياً لشرائح واسعة من الممولين. نساعدك في التسجيل والتكويد والربط الفني والالتزام الكامل بالمنظومة.</div></div></div>
-      <div class="faq-item reveal d2"><button class="faq-q"><span>هل تقدمون خدماتكم خارج الإسماعيلية والشرقية؟</span><span class="fi"><i class="fa-solid fa-plus"></i></span></button><div class="faq-a"><div>نعم، نخدم عملاءنا في جميع أنحاء الجمهورية إلكترونياً بالكامل عبر الهاتف وواتساب.</div></div></div>
-      <div class="faq-item reveal d3"><button class="faq-q"><span>كيف تُحسب أتعاب الخدمات؟</span><span class="fi"><i class="fa-solid fa-plus"></i></span></button><div class="faq-a"><div>حسب حجم النشاط وطبيعة الخدمة. نبدأ باستشارة أولية مجانية ثم نقدم عرضاً واضحاً بالتكلفة قبل بدء أي عمل.</div></div></div>
+    <div class="faq-wrap"><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ما المستندات المطلوبة لتأسيس شركة؟</span><span class="fi"></span></button><div class="faq-a"><div>تختلف حسب الشكل القانوني، وتشمل عادة صور بطاقات الشركاء، وعقد إيجار أو تمليك للمقر، وتحديد النشاط ورأس المال. نرسل لك القائمة الكاملة بعد تحديد نوع الشركة.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>وصلني نموذج ربط من مصلحة الضرائب، ماذا أفعل؟</span><span class="fi"></span></button><div class="faq-a"><div>ميعاد الطعن محدد بالقانون ويبدأ من تاريخ الإخطار، فلا تؤجل. أرسل لنا صورة النموذج وتاريخ استلامه، ونحدد معك الموقف والمستندات المطلوبة للطعن.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل تعملون مع عملاء خارج الإسماعيلية والشرقية؟</span><span class="fi"></span></button><div class="faq-a"><div>نعم. كثير من الأعمال يمكن إنجازها عن بعد عبر الهاتف وواتساب والبريد الإلكتروني، مع زيارة المكتب عند الحاجة.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>كيف تُحدَّد الأتعاب؟</span><span class="fi"></span></button><div class="faq-a"><div>حسب حجم النشاط وطبيعة الخدمة. بعد الجلسة الأولى نرسل عرضًا مكتوبًا بالنطاق والأتعاب، ولا يبدأ العمل إلا بعد موافقتك.</div></div></div></div>
+  </div>
+</section>
+</main>
+<section class="contact-band">
+  <div class="container cb-grid">
+    <div>
+      <h2>للتواصل مع المكتب</h2>
+      <p>اتصل بنا أو أرسل رسالة على واتساب، وسنحدد معك موعدًا في أحد الفرعين أو نتابع معك عن بعد.</p>
+      <div class="cb-actions">
+        <a href="tel:+201100811408" class="btn btn-gold">اتصال <span class="num">01100811408</span></a>
+        <a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="btn btn-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg> واتساب</a>
+      </div>
+    </div>
+    <div class="office">
+      <h4>فرع الإسماعيلية</h4>
+      <p>107 شارع التحرير، الإسماعيلية أول<br>بجوار البنك العقاري</p>
+    </div>
+    <div class="office">
+      <h4>فرع الشرقية</h4>
+      <p>الصالحية القديمة، دوران عطالله، فاقوس<br>أعلى البنك الريفي</p>
     </div>
   </div>
 </section>
-
-<section class="cta-band">
-  <div class="container">
-    <h2 class="reveal">هل تحتاج استشارة <em>محاسبية أو ضريبية</em>؟</h2>
-    <p class="reveal d1">فريقنا جاهز لمساعدتك في تأسيس شركتك، إعداد إقراراتك الضريبية، أو دراسة جدوى مشروعك.</p>
-    <div class="cta-actions reveal d2">
-      <a href="tel:+201100811408" class="btn btn-navy"><i class="fa-solid fa-phone"></i> اتصل بنا الآن</a>
-      <a href="https://wa.me/201067777481" class="btn btn-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i> راسلنا واتساب</a>
-    </div>
-    <div class="cta-phones reveal d3">
-      <a href="tel:+201100811408"><i class="fa-solid fa-phone"></i> 01100811408</a>
-      <a href="https://wa.me/201067777481"><i class="fa-brands fa-whatsapp"></i> 01067777481</a>
-    </div>
-  </div>
-</section>
-
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><img class="footer-logo" src="logo-light.png" alt="شعار محمود الباز قابيل" onerror="this.className='fd';this.removeAttribute('src');this.alt=''"/><b>محمود الباز قابيل</b></div>
-        <p>محاسب ومراجع قانوني وخبير ضرائب. خدمات تأسيس الشركات والمراجعة والاستشارات الضريبية ودراسات الجدوى في جميع أنحاء الجمهورية.</p>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://wa.me/201067777481" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank" aria-label="لينكدإن"><i class="fa-brands fa-linkedin-in"></i></a>
-        </div>
+        <div class="footer-brand"><img src="logo-light.svg" alt="" width="34" height="84"/><div><b>محمود الباز قابيل</b><span>محاسب ومراجع قانوني · خبير ضرائب</span></div></div>
+        <p>مقيد بسجل المحاسبين والمراجعين بوزارة المالية برقم <span class="num">44887</span>.</p>
       </div>
-      <div><h4>روابط سريعة</h4><ul><li><a href="index.html"><i class="fa-solid fa-chevron-left"></i> الرئيسية</a></li><li><a href="services.html"><i class="fa-solid fa-chevron-left"></i> خدماتنا</a></li><li><a href="tools.html"><i class="fa-solid fa-chevron-left"></i> الأدوات الذكية</a></li><li><a href="articles.html"><i class="fa-solid fa-chevron-left"></i> المقالات</a></li><li><a href="about.html"><i class="fa-solid fa-chevron-left"></i> من نحن</a></li><li><a href="contact.html"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a></li></ul></div>
-      <div><h4>الأدوات الذكية</h4><ul><li><a href="invoice-audit.html"><i class="fa-solid fa-chevron-left"></i> فحص الفواتير بالذكاء الاصطناعي</a></li><li><a href="gs1.html"><i class="fa-solid fa-chevron-left"></i> أكواد GS1 العربية</a></li><li><a href="audit-sim.html"><i class="fa-solid fa-chevron-left"></i> محاكي المراجعة التعليمي</a></li></ul></div>
-      <div><h4>تواصل معنا</h4><ul><li><i class="fa-solid fa-location-dot"></i><span>الإسماعيلية: 107 ش التحرير</span></li><li><i class="fa-solid fa-location-dot"></i><span>الشرقية: دوران عطالله الشربيني</span></li><li><i class="fa-solid fa-phone"></i><a href="tel:+201100811408" style="direction:ltr;">01100811408</a></li><li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/201067777481" style="direction:ltr;">01067777481</a></li></ul></div>
+      <div>
+        <h4>الخدمات</h4>
+        <ul><li><a href="service.html?s=audit">مراجعة الحسابات</a></li><li><a href="service.html?s=tax">الضرائب والمنازعات الضريبية</a></li><li><a href="service.html?s=reports">اعتماد القوائم المالية</a></li><li><a href="service.html?s=setup">تأسيس الشركات</a></li><li><a href="service.html?s=feasibility">دراسات الجدوى</a></li><li><a href="service.html?s=import">حلول الاستيراد</a></li></ul>
+      </div>
+      <div>
+        <h4>المكتب</h4>
+        <ul>
+          <li><a href="about.html">عن المكتب</a></li>
+          <li><a href="book.html">موسوعة الضرائب المصرية</a></li>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="tools.html">الأدوات المهنية</a></li>
+          <li><a href="contact.html">التواصل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>التواصل</h4>
+        <ul>
+          <li><a href="tel:+201100811408" class="num">01100811408</a></li>
+          <li><a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="num">01067777481</a></li>
+          <li><a href="mailto:mahmoudbazkabil@gmail.com">mahmoudbazkabil@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank" rel="noopener">لينكدإن</a> · <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank" rel="noopener">فيسبوك</a></li>
+        </ul>
+      </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 محمود الباز قابيل — جميع الحقوق محفوظة</span>
-      <span><a href="#" data-open-login>دخول الإدارة</a></span>
+      <span>© 2026 مكتب محمود الباز قابيل. جميع الحقوق محفوظة.</span>
+      <span class="tb-auth"><a href="admin.html">تسجيل الدخول</a> · <button type="button" data-open-register style="color:inherit">تسجيل جديد</button></span>
     </div>
   </div>
 </footer>
-
-<button class="to-top" id="toTop" aria-label="للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
-<a href="https://wa.me/201067777481" class="wa-float" target="_blank" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
-
-<div class="modal-overlay" id="loginModal">
-  <div class="modal-box">
-    <button class="modal-close" id="closeLoginBtn"><i class="fa-solid fa-xmark"></i></button>
-    <div class="modal-emblem"><i class="fa-solid fa-user-shield"></i></div>
-    <h3>لوحة التحكم</h3>
-    <p>أدخل بيانات الدخول للمتابعة إلى لوحة الإدارة</p>
-    <form id="loginForm">
-      <div class="form-group"><label>اسم المستخدم</label><input type="text" id="loginUser" required autocomplete="username"></div>
-      <div class="form-group"><label>كلمة المرور</label><input type="password" id="loginPass" required autocomplete="current-password"></div>
-      <div class="form-error" id="loginError"></div>
-      <button class="btn btn-navy full-btn" type="submit"><i class="fa-solid fa-lock-open"></i> تسجيل الدخول</button>
+<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<a href="https://wa.me/201067777481" class="wa-float" target="_blank" rel="noopener" aria-label="مراسلة المكتب على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span>واتساب</span></a>
+<div class="modal-overlay" id="registerModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <button class="modal-close" data-close-register aria-label="إغلاق">&times;</button>
+    <h3 id="regTitle">تسجيل جديد</h3>
+    <p>سجّل بياناتك ليتواصل معك المكتب، ولتصلك تحديثات الضرائب والإصدارات الجديدة.</p>
+    <form id="registerForm" autocomplete="off">
+      <div class="form-group"><label for="rg-name">الاسم</label><input id="rg-name" name="name" type="text" required></div>
+      <div class="form-row">
+        <div class="form-group"><label for="rg-phone">رقم الهاتف</label><input id="rg-phone" name="phone" type="tel" required dir="ltr" pattern="[0-9+ ]{8,15}"></div>
+        <div class="form-group"><label for="rg-email">البريد الإلكتروني</label><input id="rg-email" name="email" type="email" dir="ltr"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="rg-job">الصفة</label><select id="rg-job" name="job"><option>صاحب عمل أو شركة</option><option>محاسب</option><option>محامٍ</option><option>طالب أو حديث تخرج</option><option>أخرى</option></select></div>
+        <div class="form-group"><label for="rg-gov">المحافظة</label><input id="rg-gov" name="gov" type="text"></div>
+      </div>
+      <div class="form-group"><label for="rg-note">ما الذي تحتاجه؟ <span class="muted">(اختياري)</span></label><textarea id="rg-note" name="note" style="min-height:80px"></textarea></div>
+      <div class="form-error" id="rgError"></div>
+      <button class="btn btn-primary full-btn" type="submit">تسجيل</button>
+      <p class="form-note">تُستخدم بياناتك للتواصل معك فقط، ولا تُشارك مع أي جهة.</p>
     </form>
+    <div class="ok"><b>تم التسجيل</b><p class="muted">شكرًا لك، سيتواصل معك المكتب.</p></div>
   </div>
 </div>
-
+<script src="config.js"></script>
 <script src="main.js"></script>
 <script src="extras.js"></script>
 </body>

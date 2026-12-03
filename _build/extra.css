@@ -1,0 +1,52 @@
+
+/* ---------- الكتاب ---------- */
+.book-band{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.book-feature{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:80px;align-items:center;}
+.book-cover{display:block;box-shadow:0 30px 60px -28px rgba(14,27,44,.55),0 2px 6px rgba(14,27,44,.12);transition:transform .4s var(--ease);}
+a.book-cover:hover{transform:translateY(-4px);}
+.book-cover img{width:100%;height:auto;}
+.book-cover.big{max-width:400px;}
+.book-sub{font-family:var(--font-head);font-size:18px;color:var(--gold-deep);margin:6px 0 18px;line-height:1.7;}
+.book-copy .muted{max-width:620px;}
+.book-facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:30px;border-top:1px solid var(--line-2);}
+.book-facts li{padding:16px 0 0;padding-inline-end:26px;margin-inline-end:26px;border-inline-end:1px solid var(--line-2);max-width:200px;}
+.book-facts li:last-child{border:0;margin:0;padding-inline-end:0;}
+.book-facts b{display:block;font-family:var(--font-head);font-size:22px;font-weight:600;color:var(--ink);line-height:1.3;}
+.book-facts span{font-size:13.5px;color:var(--muted);line-height:1.6;display:block;}
+.book-hero{background:var(--cream);border-bottom:1px solid var(--line);padding:72px 0 88px;}
+.book-hero .crumbs{margin-bottom:28px;}
+.book-hero .h-display{margin-bottom:4px;}
+.small-note{font-size:13.5px;color:var(--faint);margin-top:16px;}
+
+.aud-list{border-top:1px solid var(--line);}
+.aud-list li{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line);}
+.aud-list b{font-family:var(--font-head);font-weight:600;color:var(--ink);font-size:17px;}
+.aud-list span{color:var(--muted);font-size:16px;}
+
+.q-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);}
+.q-grid li{padding:26px 0;border-bottom:1px solid var(--line);}
+.q-grid li:nth-child(odd){padding-inline-end:40px;border-inline-end:1px solid var(--line);}
+.q-grid li:nth-child(even){padding-inline-start:40px;}
+.q-grid p{font-family:var(--font-head);font-size:17px;color:var(--ink);line-height:1.8;margin-bottom:8px;}
+.q-grid span{font-size:14px;color:var(--gold-deep);font-weight:500;}
+
+.toc{border-top:1px solid var(--line-2);}
+.toc .chap{display:grid;grid-template-columns:130px 1fr 80px;gap:28px;padding:22px 0;border-bottom:1px solid var(--line-2);align-items:baseline;}
+.chap-n{font-size:14px;font-weight:500;color:var(--gold-deep);}
+.toc h3{font-size:18px;margin-bottom:4px;}
+.toc p{font-size:14.5px;color:var(--muted);line-height:1.9;}
+.chap-p{font-size:14px;color:var(--muted);text-align:left;}
+
+.steps.three{grid-template-columns:repeat(3,1fr);row-gap:48px;}
+
+.choice-row{display:flex;gap:10px;flex-wrap:wrap;}
+.choice{display:flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--line-2);border-radius:var(--radius);cursor:pointer;font-weight:500;font-size:15.5px;}
+.choice input{accent-color:var(--ink);width:17px;height:17px;}
+.choice:has(input:checked){border-color:var(--ink);background:var(--paper-2);}
+
+/* ---------- صفحات الأدوات ---------- */
+.tool-wrap{padding:56px 0 96px;}
+
+.split.list-wide{grid-template-columns:.75fr 1.25fr;}
+.form-group .choice input{width:17px;height:17px;min-height:0;padding:0;box-shadow:none;}
+.hero-facts b,.book-facts b{white-space:nowrap;}
