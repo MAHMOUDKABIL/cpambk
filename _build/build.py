@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """يبني صفحات الموقع الثابتة بهيدر وفوتر موحدين. يُشغَّل من داخل مجلد المستودع."""
-import re, sys, os, html
+import re, sys, os, html, urllib.parse
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 os.chdir(ROOT)
@@ -472,7 +472,7 @@ write('contact.html', contact)
 # =====================================================================
 # المقالات
 # =====================================================================
-articles = head('المقالات | مكتب محمود الباز قابيل', 'مقالات في الضرائب المصرية والفاتورة الإلكترونية وتأسيس الشركات ودراسات الجدوى.') + header('articles.html') + '<main>' + page_hero('المقالات', 'المقالات', 'مقالات في الضرائب والمحاسبة والإجراءات، مكتوبة لأصحاب الأعمال والمحاسبين.') + '''
+articles = head('المقالات | مكتب محمود الباز قابيل', 'مقالات في الضرائب المصرية والفاتورة الإلكترونية وتأسيس الشركات ودراسات الجدوى.') + header('articles.html') + '<main>' + page_hero('المقالات', 'المقالات', 'شروح عملية في ضريبة الدخل والقيمة المضافة والإجراءات والمنازعات والفاتورة الإلكترونية وتأسيس الشركات والمراجعة، مع مراجع كل موضوع.') + '''
 <section class="section">
   <div class="container">
     <div class="articles-toolbar">
@@ -480,6 +480,7 @@ articles = head('المقالات | مكتب محمود الباز قابيل', 
       <div class="cat-filters" id="catFilters"></div>
     </div>
     <div class="articles-grid" id="articlesGrid"></div>
+    <div class="center-wrap"><button type="button" class="btn btn-line" id="moreArticles" hidden>عرض مقالات أخرى</button></div>
   </div>
 </section>
 </main>
@@ -770,3 +771,92 @@ for fn, (t, d) in TOOL_META.items():
     s = s.replace("'Somar Sans',", "'Readex Pro',")
     open(fn, 'w', encoding='utf-8').write(s)
     print('wrapped', fn)
+
+# =====================================================================
+# المقالات الثابتة: صفحات مستقلة في مجلد maqalat وملف بيانات للقوائم
+# =====================================================================
+import json, sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+import articles_a, articles_b, articles_c  # noqa
+ARTS = sorted(articles_a.A, key=lambda a: a['date'], reverse=True)
+SITE = 'https://mahmoudkabil.github.io/cpambk/'
+MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+def ar_date(d):
+    y, m, dd = d.split('-'); return f'{int(dd)} {MONTHS[int(m)-1]} {y}'
+def words(a):
+    return sum(len((x[1] if isinstance(x[1], str) else ' '.join(x[1])).split()) for x in a['body'])
+def minutes(a): return max(2, round(words(a) / 160 + 0.5))
+def min_label(n): return 'دقيقتان' if n == 2 else (f'{n} دقائق' if n <= 10 else f'{n} دقيقة')
+def body_html(a):
+    out = []
+    for t, c in a['body']:
+        if t == 'p': out.append(f'<p>{html.escape(c)}</p>')
+        elif t == 'h': out.append(f'<h2>{html.escape(c)}</h2>')
+        elif t == 'ul': out.append('<ul>' + ''.join(f'<li>{html.escape(x)}</li>' for x in c) + '</ul>')
+    return '\n'.join(out)
+
+os.makedirs('maqalat', exist_ok=True)
+data = []
+for a in ARTS:
+    url = f'maqalat/{a["slug"]}.html'
+    img = f'img/articles/{a["slug"]}.jpg'
+    data.append(dict(id=a['slug'], url=url, image=img, title=a['title'], category=a['cat'], date=a['date'], excerpt=a['excerpt'], minutes=minutes(a), status='published'))
+open('articles-data.js', 'w', encoding='utf-8').write('/* مقالات الموقع الثابتة: تُولد من _build/articles_*.py */\nwindow.ARTICLES_DATA = ' + json.dumps(data, ensure_ascii=False, indent=0) + ';\n')
+
+for i, a in enumerate(ARTS):
+    same = [x for x in ARTS if x['cat'] == a['cat'] and x is not a][:3]
+    if len(same) < 3: same += [x for x in ARTS if x is not a and x not in same][:3 - len(same)]
+    rel = ''.join(f'''<a class="rel-card" href="maqalat/{x['slug']}.html"><img src="img/articles/{x['slug']}.jpg" alt="" width="1200" height="675" loading="lazy"><span class="tag">{html.escape(x['cat'])}</span><h3>{html.escape(x['title'])}</h3></a>''' for x in same)
+    url = SITE + f'maqalat/{a["slug"]}.html'
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a['excerpt'], "image": SITE + f'img/articles/{a["slug"]}.jpg', "datePublished": a['date'], "inLanguage": "ar", "author": {"@type": "Person", "name": "محمود الباز قابيل", "jobTitle": "محاسب ومراجع قانوني"}, "publisher": {"@type": "Organization", "name": "مكتب محمود الباز قابيل"}}, ensure_ascii=False)
+    extra = f'''<meta property="og:type" content="article"/>
+<meta property="og:title" content="{html.escape(a['title'])}"/>
+<meta property="og:description" content="{html.escape(a['excerpt'])}"/>
+<meta property="og:image" content="{SITE}img/articles/{a['slug']}.jpg"/>
+<meta property="og:url" content="{url}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="{url}"/>
+<script type="application/ld+json">{ld}</script>
+'''
+    page = head(f'{a["title"]} | مكتب محمود الباز قابيل', a['excerpt'], extra).replace('<meta charset="UTF-8"/>', '<meta charset="UTF-8"/>\n<base href="../"/>', 1) + header('articles.html') + f'''<main>
+<article class="post">
+  <header class="post-head">
+    <div class="container post-narrow">
+      <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><a href="articles.html">المقالات</a><span class="cur">{html.escape(a['cat'])}</span></nav>
+      <span class="eyebrow">{html.escape(a['cat'])}</span>
+      <h1>{html.escape(a['title'])}</h1>
+      <p class="post-lead">{html.escape(a['excerpt'])}</p>
+      <div class="post-meta"><span>محمود الباز قابيل</span><span class="dot"></span><time datetime="{a['date']}">{ar_date(a['date'])}</time><span class="dot"></span><span>قراءة {min_label(minutes(a))}</span></div>
+    </div>
+  </header>
+  <figure class="container post-cover"><img src="img/articles/{a['slug']}.jpg" alt="" width="1200" height="675"></figure>
+  <div class="container post-narrow post-body">
+    {body_html(a)}
+    <aside class="post-refs"><h2>المراجع</h2><ul>{''.join(f'<li>{html.escape(r)}</li>' for r in a['refs'])}</ul>
+    <p class="post-note">هذا المقال للتوعية العامة، ولا يغني عن الرجوع إلى النصوص والتعليمات السارية أو عن استشارة مهنية في الحالة المحددة.</p></aside>
+    <div class="post-share"><span>شارك المقال</span><a href="https://wa.me/?text={urllib.parse.quote(a['title'] + ' ' + url)}" target="_blank" rel="noopener">واتساب</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={urllib.parse.quote(url)}" target="_blank" rel="noopener">لينكدإن</a><a href="https://www.facebook.com/sharer/sharer.php?u={urllib.parse.quote(url)}" target="_blank" rel="noopener">فيسبوك</a></div>
+  </div>
+</article>
+<section class="section bg-paper">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow">اقرأ أيضًا</span><h2 class="h-section">مقالات مرتبطة</h2></div><a href="articles.html" class="link-arrow" style="justify-self:end">كل المقالات {ARROW}</a></div>
+    <div class="rel-grid">{rel}</div>
+  </div>
+</section>
+</main>
+''' + contact_band('لديك سؤال في هذا الموضوع؟', 'أرسل لنا تفاصيل حالتك، ونحدد معك الإجراء المناسب والمستندات المطلوبة.') + footer() + tail(('config.js', 'articles-data.js', 'main.js', 'extras.js'))
+    open(f'maqalat/{a["slug"]}.html', 'w', encoding='utf-8').write(page)
+print('articles:', len(ARTS))
+
+# صفحات القوائم تحتاج ملف البيانات قبل main.js
+for fn in ('index.html', 'articles.html'):
+    s = open(fn, encoding='utf-8').read()
+    if 'articles-data.js' not in s:
+        s = s.replace('<script src="main.js', f'<script src="articles-data.js?v=20261205a"></script>\n<script src="main.js', 1)
+        open(fn, 'w', encoding='utf-8').write(s)
+
+# خريطة الموقع
+pages = ['', 'services.html', 'book.html', 'articles.html', 'tools.html', 'about.html', 'contact.html'] + [f'maqalat/{a["slug"]}.html' for a in ARTS]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n'
+open('sitemap.xml', 'w', encoding='utf-8').write(sm)
+open('robots.txt', 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: {SITE}sitemap.xml\n')

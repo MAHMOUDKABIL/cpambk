@@ -13,14 +13,7 @@ const LOCAL_HASH = '18bd4ebd1a9436142d16224c33327a9b8323ac8949af256d1c37930c6308
 // تنظيف أي جلسة قديمة كانت محفوظة في المتصفح
 try{ localStorage.removeItem('corp_admin_auth'); sessionStorage.clear(); }catch(e){}
 
-const DEFAULT_ARTICLES = [
-  {id:1,title:'دليلك الشامل للإقرار الضريبي السنوي 2026',category:'ضرائب',status:'published',date:'2026-01-15',image:'',excerpt:'كل ما تحتاج معرفته عن مواعيد تقديم الإقرار الضريبي.',content:'يُعد الإقرار الضريبي السنوي من أهم الالتزامات القانونية.'},
-  {id:2,title:'خطوات التسجيل في منظومة الفاتورة الإلكترونية',category:'الفاتورة الإلكترونية',status:'published',date:'2026-01-08',image:'',excerpt:'دليل عملي شامل للتسجيل في منظومة الفاتورة.',content:'أصبحت منظومة الفاتورة الإلكترونية إلزامية لشرائح واسعة من الممولين.'},
-  {id:3,title:'أفضل شكل قانوني لشركتك الناشئة في 2026',category:'تأسيس شركات',status:'published',date:'2026-01-02',image:'',excerpt:'مقارنة شاملة بين أنواع الشركات.',content:'اختيار الشكل القانوني المناسب هو أول قرار استراتيجي.'},
-  {id:4,title:'كيف تعد دراسة جدوى مشروع ناجحة؟',category:'دراسات جدوى',status:'published',date:'2025-12-28',image:'',excerpt:'الخطوات الأساسية لإعداد دراسة جدوى.',content:'دراسة الجدوى هي البوصلة التي تحدد مصير مشروعك.'},
-  {id:5,title:'خصومات ضريبية قد لا تعرفها لشركتك',category:'ضرائب',status:'published',date:'2025-12-20',image:'',excerpt:'قائمة بأهم المصروفات والخصومات.',content:'كثير من أصحاب الأعمال يفقدون مبالغ كبيرة.'},
-  {id:6,title:'دليل المبتدئين في الاستيراد والتصدير 2026',category:'استيراد وتصدير',status:'published',date:'2025-12-15',image:'',excerpt:'كل ما تحتاج معرفته لبدء نشاط الاستيراد.',content:'الدخول إلى عالم الاستيراد يتطلب فهم الإجراءات.'}
-];
+const DEFAULT_ARTICLES = []; /* المقالات الأساسية ثابتة في articles-data.js؛ اللوحة تضيف مقالات جديدة فقط */
 
 let session = null;          // {mode:'api', token} أو {mode:'local'}
 let ARTS = [];
@@ -92,7 +85,6 @@ function localLoad(){
 async function loadArticles(){
   if(session.mode === 'api'){
     let j = await api('listArticles');
-    if(!j.articles.length){ await api('importArticles', {articles: DEFAULT_ARTICLES}); j = await api('listArticles'); }
     ARTS = j.articles;
   }else ARTS = localLoad();
 }

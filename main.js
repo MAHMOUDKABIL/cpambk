@@ -6,14 +6,8 @@ const CFG = window.SITE_CONFIG || {};
 const API = (CFG.API || '').trim();
 const ART_KEY = 'corp_articles';
 
-const DEFAULT_ARTICLES = [
-  {id:1,title:'دليلك الشامل للإقرار الضريبي السنوي 2026',category:'ضرائب',status:'published',date:'2026-01-15',image:'',excerpt:'كل ما تحتاج معرفته عن مواعيد تقديم الإقرار الضريبي والمستندات المطلوبة وكيفية تجنب الأخطاء الشائعة.',content:'يُعد الإقرار الضريبي السنوي من أهم الالتزامات القانونية لكل ممول في مصر.\n\nأولاً: مواعيد التقديم\nتبدأ مهلة تقديم الإقرارات الضريبية للأشخاص الطبيعيين من أول يناير وحتى نهاية مارس من كل عام، بينما تمتد للأشخاص الاعتباريين حتى نهاية أبريل.\n\nثانياً: المستندات المطلوبة\n- صور من الفواتير والمستندات المؤيدة للإيرادات والمصروفات\n- كشف حساب بنكي\n- بيانات الأصول والإهلاكات\n\nثالثاً: نصائح لتجنب الأخطاء\nراجع جميع الأرقام قبل التقديم، وتأكد من خصم كل المصروفات المسموح بها قانوناً لتجنب الغرامات.'},
-  {id:2,title:'خطوات التسجيل في منظومة الفاتورة الإلكترونية',category:'الفاتورة الإلكترونية',status:'published',date:'2026-01-08',image:'',excerpt:'دليل عملي شامل للتسجيل في منظومة الفاتورة والإيصال الإلكتروني وتفعيل الحساب وإصدار أول فاتورة.',content:'أصبحت منظومة الفاتورة الإلكترونية إلزامية لشرائح واسعة من الممولين.\n\nالخطوة الأولى: التسجيل على بوابة مصلحة الضرائب المصرية وتقديم طلب الانضمام للمنظومة.\n\nالخطوة الثانية: استلام بيانات التكامل وتثبيت التوقيع الإلكتروني.\n\nالخطوة الثالثة: تكويد السلع والخدمات وفق نظام GS1 أو الكود الداخلي.\n\nالخطوة الرابعة: إصدار أول فاتورة تجريبية ثم البدء في الإصدار الفعلي.'},
-  {id:3,title:'أفضل شكل قانوني لشركتك الناشئة في 2026',category:'تأسيس شركات',status:'published',date:'2026-01-02',image:'',excerpt:'مقارنة شاملة بين أنواع الشركات ومزايا وعيوب كل نوع وفقاً لحجم نشاطك ورأس مالك.',content:'اختيار الشكل القانوني المناسب هو أول قرار استراتيجي لأي مشروع ناشئ.\n\nشركة الشخص الواحد: مثالية لرائد الأعمال المنفرد، ومسؤوليته محدودة برأس المال.\n\nالشركة ذات المسؤولية المحدودة: الأنسب للشركات الصغيرة والمتوسطة بحد أقصى 50 شريكاً.\n\nشركة المساهمة: مناسبة للمشاريع الكبيرة التي تحتاج لتمويل واسع.'},
-  {id:4,title:'كيف تعد دراسة جدوى مشروع ناجحة؟',category:'دراسات جدوى',status:'published',date:'2025-12-28',image:'',excerpt:'الخطوات الأساسية لإعداد دراسة جدوى اقتصادية ومالية متكاملة تساعدك في الحصول على التمويل.',content:'دراسة الجدوى هي البوصلة التي تحدد مصير مشروعك قبل أن تبدأ.\n\n1. الدراسة السوقية: تحليل الطلب والمنافسين والسعر المتوقع.\n\n2. الدراسة الفنية: تحديد الموقع والمعدات والعمالة المطلوبة.\n\n3. الدراسة المالية: حساب التكاليف الاستثمارية والتشغيلية والإيرادات المتوقعة ومعدل العائد.\n\n4. التوصية النهائية: قرار المضي في المشروع أو تعديله أو التراجع عنه.'},
-  {id:5,title:'خصومات ضريبية قد لا تعرفها لشركتك',category:'ضرائب',status:'published',date:'2025-12-20',image:'',excerpt:'قائمة بأهم المصروفات والخصومات الضريبية المسموح بها والتي تقلل وعاءك الضريبي بشكل قانوني.',content:'كثير من أصحاب الأعمال يفقدون مبالغ كبيرة لعدم معرفتهم بالخصومات المسموح بها.\n\nمن أهم الخصومات:\n- مرتبات وأجور الموظفين والتأمينات الاجتماعية\n- الإيجارات الخاصة بمقر النشاط\n- مصاريف الصيانة والتشغيل\n- الإهلاكات على الأصول\n- التبرعات للجهات المعتمدة في حدود النسب القانونية'},
-  {id:6,title:'دليل المبتدئين في الاستيراد والتصدير 2026',category:'استيراد وتصدير',status:'published',date:'2025-12-15',image:'',excerpt:'كل ما تحتاج معرفته لبدء نشاط الاستيراد والتصدير: الإجراءات الجمركية والمستندات والضرائب.',content:'الدخول إلى عالم الاستيراد والتصدير يتطلب فهم الإجراءات والمتطلبات.\n\nأولاً: القيد في سجل المستوردين أو المصدرين.\n\nثانياً: استخراج البطاقة الاستيرادية وتحديد الفئة.\n\nثالثاً: التعرف على الرسوم الجمركية والضريبة على القيمة المضافة للسلع المستوردة.\n\nرابعاً: إعداد المستندات: الفاتورة التجارية، بوليصة الشحن، شهادة المنشأ.'}
-];
+const DEFAULT_ARTICLES = [];
+const STATIC_ARTICLES = window.ARTICLES_DATA || [];
 
 function esc(s){ const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
 function fmtDate(iso){
@@ -28,26 +22,30 @@ function localArticles(){
   try{ stored = JSON.parse(localStorage.getItem(ART_KEY) || '[]'); }catch(e){ stored = []; }
   return stored.length ? stored : DEFAULT_ARTICLES;
 }
-/* المقالات من قاعدة البيانات (Google Sheet) إن كانت مربوطة، وإلا المقالات المضمنة */
+/* المقالات: الثابتة في articles-data.js، مضافًا إليها ما يُنشر من لوحة الإدارة */
 async function getArticles(){
+  let extra = [];
   if(API){
     try{
       const r = await fetch(API + '?action=articles', {cache:'no-store'});
       const j = await r.json();
-      if(j && j.ok && Array.isArray(j.articles) && j.articles.length) return published(j.articles);
+      if(j && j.ok && Array.isArray(j.articles)) extra = j.articles;
     }catch(e){}
-  }
-  return published(localArticles());
+  } else extra = localArticles();
+  const ids = new Set(STATIC_ARTICLES.map(a => a.id));
+  return published(STATIC_ARTICLES.concat(extra.filter(a => !ids.has(a.id))));
 }
 
 function articleCard(a){
-  const thumb = a.image ? `<div class="article-thumb"><img src="${esc(a.image)}" alt="" loading="lazy"></div>` : '';
+  const href = a.url ? esc(a.url) : `articles.html#${esc(a.id)}`;
+  const thumb = a.image ? `<a href="${href}" class="article-thumb" tabindex="-1" aria-hidden="true"><img src="${esc(a.image)}" alt="" loading="lazy" width="1200" height="675"></a>` : '';
+  const more = a.url ? `<a class="article-more" href="${href}">قراءة المقال</a>` : `<button class="article-more" data-open="${esc(a.id)}">قراءة المقال</button>`;
   return `<article class="article-card reveal">
     ${thumb}
-    <div class="article-meta"><span class="tag">${esc(a.category)}</span><span class="dot"></span><time datetime="${esc(a.date)}">${fmtDate(a.date)}</time></div>
-    <h3><a href="articles.html#${esc(a.id)}">${esc(a.title)}</a></h3>
+    <div class="article-meta"><span class="tag">${esc(a.category)}</span><span class="dot"></span><time datetime="${esc(a.date)}">${fmtDate(a.date)}</time>${a.minutes ? `<span class="dot"></span><span>${a.minutes == 2 ? 'دقيقتان' : a.minutes + ' دقائق'}</span>` : ''}</div>
+    <h3><a href="${href}">${esc(a.title)}</a></h3>
     <p class="article-ex">${esc(a.excerpt)}</p>
-    <button class="article-more" data-open="${esc(a.id)}">قراءة المقال</button>
+    ${more}
   </article>`;
 }
 
@@ -88,12 +86,16 @@ if(homeGrid || fullGrid){
       observeReveals(homeGrid); bindOpenButtons(homeGrid);
     }
     if(fullGrid){
-      let activeCat = 'الكل', term = '';
+      let activeCat = 'الكل', term = '', limit = 12;
+      const moreBtn = document.getElementById('moreArticles');
+      if(moreBtn) moreBtn.addEventListener('click', () => { limit += 12; render(); });
       const render = () => {
         let l = list;
         if(activeCat !== 'الكل') l = l.filter(a => a.category === activeCat);
         if(term) l = l.filter(a => (a.title + ' ' + a.excerpt).includes(term));
-        fullGrid.innerHTML = l.length ? l.map(articleCard).join('') : `<div class="no-results"><b>لا توجد مقالات مطابقة</b><span>جرّب كلمة بحث أخرى أو تصنيفًا مختلفًا.</span></div>`;
+        const shown = l.slice(0, limit);
+        fullGrid.innerHTML = l.length ? shown.map(articleCard).join('') : `<div class="no-results"><b>لا توجد مقالات مطابقة</b><span>جرّب كلمة بحث أخرى أو تصنيفًا مختلفًا.</span></div>`;
+        if(moreBtn){ moreBtn.hidden = l.length <= limit; moreBtn.textContent = `عرض مقالات أخرى (${l.length - shown.length})`; }
         observeReveals(fullGrid); bindOpenButtons(fullGrid);
       };
       const cats = document.getElementById('catFilters');
@@ -101,16 +103,16 @@ if(homeGrid || fullGrid){
         cats.innerHTML = ['الكل', ...new Set(list.map(a => a.category))].map(c => `<button class="cat-btn${c==='الكل'?' active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
         cats.addEventListener('click', e => {
           const b = e.target.closest('.cat-btn'); if(!b) return;
-          activeCat = b.dataset.cat;
+          activeCat = b.dataset.cat; limit = 12;
           cats.querySelectorAll('.cat-btn').forEach(x => x.classList.toggle('active', x === b));
           render();
         });
       }
       const search = document.getElementById('articleSearch');
-      if(search) search.addEventListener('input', () => { term = search.value.trim(); render(); });
+      if(search) search.addEventListener('input', () => { term = search.value.trim(); limit = 12; render(); });
       render();
       const hashId = location.hash.replace('#','');
-      if(hashId) setTimeout(() => openArticle(hashId), 300);
+      if(hashId){ const st = list.find(x => String(x.id) === hashId && x.url); if(st) location.href = st.url; else setTimeout(() => openArticle(hashId), 300); }
     }
   });
 }
