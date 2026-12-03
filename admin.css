@@ -12,9 +12,10 @@
 .admin-app.show{display:flex;}
 .sidebar{width:264px;background:var(--navy-900);color:#fff;flex:none;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:50;transition:transform .4s var(--ease);}
 .sb-brand{display:flex;align-items:center;gap:12px;padding:24px 22px;border-bottom:1px solid rgba(255,255,255,.09);}
-.sb-brand .fd{width:16px;height:16px;background:linear-gradient(135deg,var(--navy-500),var(--navy-400));transform:rotate(45deg);border-radius:4px;flex:none;}
+.sb-brand .footer-logo{height:52px;padding:4px 6px;}
+.sb-brand .fd{width:16px;height:16px;background:linear-gradient(135deg,var(--gold-400),var(--gold-600));transform:rotate(45deg);border-radius:4px;flex:none;}
 .sb-brand b{display:block;font-size:16px;}
-.sb-brand span{color:var(--navy-400);font-size:11.5px;font-weight:700;}
+.sb-brand span{color:var(--gold-400);font-size:11.5px;font-weight:700;}
 .sb-nav{flex:1;padding:20px 14px;display:flex;flex-direction:column;gap:5px;overflow-y:auto;}
 .sb-item{display:flex;align-items:center;gap:12px;color:#AFC2E4;font-size:15px;font-weight:700;padding:13px 16px;border-radius:12px;border:none;background:none;width:100%;text-align:right;transition:all .25s;}
 .sb-item i{width:20px;text-align:center;font-size:16px;}
