@@ -476,7 +476,25 @@ a.book-cover:hover{transform:translateY(-4px);}
 .post-body ul{margin:0 0 22px;border-top:1px solid var(--line);}
 .post-body ul li{position:relative;padding:12px 0;padding-inline-start:22px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.9;}
 .post-body ul li::before{content:'';position:absolute;right:0;top:25px;width:6px;height:6px;background:var(--gold);transform:rotate(45deg);}
-.post-body > p:last-of-type{background:var(--paper-2);border-inline-start:3px solid var(--gold);padding:18px 22px;}
+.post-body > p:last-child{background:var(--paper-2);border-inline-start:3px solid var(--gold);padding:18px 22px;}
+.post-body h2{scroll-margin-top:110px;}
+.post-body h3{font-size:20px;margin:28px 0 10px;color:var(--navy-900);}
+.toc{margin:0 0 36px;padding:22px 26px;border:1px solid var(--line);background:#fff;}
+.toc b{display:block;font-size:16px;margin-bottom:8px;color:var(--navy-900);}
+.toc ol{margin:0;padding-inline-start:20px;font-size:16px;line-height:1.9;}
+.toc a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent;}
+.toc a:hover{color:var(--gold-deep);border-bottom-color:currentColor;}
+.tbl{overflow-x:auto;margin:6px 0 26px;border:1px solid var(--line);}
+.tbl table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.7;background:#fff;}
+.tbl th{background:var(--navy-900);color:#fff;font-weight:600;text-align:start;padding:11px 14px;}
+.tbl td{padding:10px 14px;border-top:1px solid var(--line);}
+.tbl tbody tr:nth-child(even) td{background:var(--paper-2);}
+.steps-ol{counter-reset:st;list-style:none;margin:0 0 24px;padding:0;}
+.steps-ol li{counter-increment:st;position:relative;padding:12px 0;padding-inline-start:46px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.9;}
+.steps-ol li::before{content:counter(st);position:absolute;right:0;top:12px;width:30px;height:30px;border:1px solid var(--gold);color:var(--navy-900);font-weight:700;font-size:15px;display:grid;place-items:center;}
+.callout{margin:8px 0 26px;padding:18px 22px;background:var(--paper-2);border-inline-start:3px solid var(--gold);}
+.callout b{display:block;color:var(--navy-900);margin-bottom:4px;}
+.callout p{margin:0;}
 .post-refs{margin-top:44px;padding:28px 30px;border:1px solid var(--line);background:#fff;}
 .post-refs h2{font-size:19px;margin:0 0 12px;}
 .post-refs ul{border:0;margin:0 0 14px;}

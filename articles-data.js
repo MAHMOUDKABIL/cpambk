@@ -327,7 +327,7 @@ window.ARTICLES_DATA = [
 "category": "القيمة المضافة",
 "date": "2026-06-01",
 "excerpt": "تخضع أعمال المقاولات للسعر العام 14% مع حق خصم ضريبة المدخلات. ما الذي يعنيه ذلك للمقاول.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -349,7 +349,7 @@ window.ARTICLES_DATA = [
 "category": "القيمة المضافة",
 "date": "2026-05-21",
 "excerpt": "لماذا لا تُفرض ضريبة على الصادرات، وكيف يسترد المصدر الضريبة التي سددها على مدخلاته.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -371,7 +371,7 @@ window.ARTICLES_DATA = [
 "category": "القيمة المضافة",
 "date": "2026-05-10",
 "excerpt": "سلع وخدمات بعينها تخضع لضريبة إضافية أو بديلة. كيف تعرف إن كان نشاطك منها.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -393,7 +393,7 @@ window.ARTICLES_DATA = [
 "category": "القيمة المضافة",
 "date": "2026-04-29",
 "excerpt": "الموعد، والبيانات المطلوبة، وكيف تتعامل مع الرصيد الدائن.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -415,7 +415,7 @@ window.ARTICLES_DATA = [
 "category": "القيمة المضافة",
 "date": "2026-04-18",
 "excerpt": "متى يحق لك خصم الضريبة التي سددتها على مشترياتك، وما الذي يحرمك منه.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -437,7 +437,7 @@ window.ARTICLES_DATA = [
 "category": "القيمة المضافة",
 "date": "2026-04-06",
 "excerpt": "حد التسجيل 500 ألف جنيه، والأنشطة التي تُسجل من أول جنيه، ومهلة التسجيل.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -448,7 +448,7 @@ window.ARTICLES_DATA = [
 "category": "ضريبة الدخل",
 "date": "2026-03-28",
 "excerpt": "إيرادات المهن غير التجارية، والتكاليف التي تُخصم منها، والفرق بين الدفاتر والمحاسبة التقديرية.",
-"minutes": 2,
+"minutes": 6,
 "status": "published"
 },
 {
@@ -470,7 +470,7 @@ window.ARTICLES_DATA = [
 "category": "ضريبة الدخل",
 "date": "2026-03-16",
 "excerpt": "من يتحمل الضريبة عند بيع عقار، وعلى أي قيمة تُحسب، ومتى تُسدد.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -481,7 +481,7 @@ window.ARTICLES_DATA = [
 "category": "ضريبة الدخل",
 "date": "2026-03-05",
 "excerpt": "متى تُرحل خسارة سنة إلى السنوات التالية، ولكم سنة، وما الذي يُفقد الممول هذا الحق.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -503,7 +503,7 @@ window.ARTICLES_DATA = [
 "category": "ضريبة الدخل",
 "date": "2026-02-25",
 "excerpt": "سعر الضريبة على الأشخاص الاعتبارية، وكيف يتحول الربح المحاسبي إلى ربح ضريبي، وموعد الإقرار.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -514,7 +514,7 @@ window.ARTICLES_DATA = [
 "category": "ضريبة الدخل",
 "date": "2026-02-14",
 "excerpt": "بعد القانون 30 لسنة 2023 لم تعد كل فاتورة صالحة لخصم التكلفة. ما الشروط، وكيف تحمي مصروفاتك من الرفض.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -536,7 +536,7 @@ window.ARTICLES_DATA = [
 "category": "ضريبة الدخل",
 "date": "2026-02-02",
 "excerpt": "من الملزم بتقديم الإقرار السنوي، وموعده، وما المستندات التي تجهزها قبل التقديم الإلكتروني.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -558,7 +558,7 @@ window.ARTICLES_DATA = [
 "category": "ضريبة الدخل",
 "date": "2026-01-20",
 "excerpt": "ما يدخل في وعاء ضريبة كسب العمل، وما يُستبعد منه، وواجبات صاحب العمل في الخصم والتوريد.",
-"minutes": 2,
+"minutes": 5,
 "status": "published"
 },
 {
@@ -569,7 +569,7 @@ window.ARTICLES_DATA = [
 "category": "ضريبة الدخل",
 "date": "2026-01-12",
 "excerpt": "كيف تُحسب الضريبة على دخل الأفراد بعد القانونين 30 و175 لسنة 2023، ومتى تنتقل من شريحة إلى أخرى.",
-"minutes": 2,
+"minutes": 6,
 "status": "published"
 },
 {

@@ -783,11 +783,57 @@ SITE = 'https://mahmoudkabil.github.io/cpambk/'
 MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
 def ar_date(d):
     y, m, dd = d.split('-'); return f'{int(dd)} {MONTHS[int(m)-1]} {y}'
+import importlib, glob as _glob
+LONG = {}
+for _f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'long_*.py'))):
+    LONG.update(importlib.import_module(os.path.basename(_f)[:-3]).LONG)
 def words(a):
+    if a['slug'] in LONG:
+        return len(re.sub(r'[#|>\-*]', ' ', LONG[a['slug']]).split())
     return sum(len((x[1] if isinstance(x[1], str) else ' '.join(x[1])).split()) for x in a['body'])
 def minutes(a): return max(2, round(words(a) / 160 + 0.5))
 def min_label(n): return 'دقيقتان' if n == 2 else (f'{n} دقائق' if n <= 10 else f'{n} دقيقة')
+def inl(t):
+    t = html.escape(t.strip())
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+def long_html(src):
+    blocks = [b.strip('\n') for b in re.split(r'\n\s*\n', src.strip())]
+    out, toc, n = [], [], 0
+    for b in blocks:
+        lines = [l.rstrip() for l in b.split('\n') if l.strip()]
+        f = lines[0]
+        if f.startswith('## '):
+            n += 1; t = f[3:].strip(); toc.append((n, t))
+            out.append(f'<h2 id="s{n}">{inl(t)}</h2>')
+            rest = '\n'.join(lines[1:])
+            if rest: out.append(long_html(rest)[0])
+        elif f.startswith('### '):
+            out.append(f'<h3>{inl(f[4:])}</h3>')
+            rest = '\n'.join(lines[1:])
+            if rest: out.append(long_html(rest)[0])
+        elif f.startswith('|'):
+            rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in lines if not re.match(r'^\|[\s:\-|]+\|?$', l.strip())]
+            th = ''.join(f'<th>{inl(c)}</th>' for c in rows[0])
+            tb = ''.join('<tr>' + ''.join(f'<td>{inl(c)}</td>' for c in r) + '</tr>' for r in rows[1:])
+            out.append(f'<div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>')
+        elif f.startswith('- '):
+            out.append('<ul>' + ''.join(f'<li>{inl(l[2:])}</li>' for l in lines) + '</ul>')
+        elif re.match(r'^\d+\. ', f):
+            out.append('<ol class="steps-ol">' + ''.join(f'<li>{inl(re.sub(r"^\d+\. ", "", l))}</li>' for l in lines) + '</ol>')
+        elif f.startswith('> '):
+            body = ' '.join(l[2:] if l.startswith('> ') else l for l in lines)
+            if '::' in body.split(' ')[0] or body.startswith('مثال') or True:
+                head, _, rest = body.partition(':')
+                if len(head) < 30 and rest: out.append(f'<aside class="callout"><b>{inl(head)}</b><p>{inl(rest)}</p></aside>')
+                else: out.append(f'<aside class="callout"><p>{inl(body)}</p></aside>')
+        else:
+            out.append(f'<p>{inl(" ".join(lines))}</p>')
+    return '\n'.join(out), toc
 def body_html(a):
+    if a['slug'] in LONG:
+        h, toc = long_html(LONG[a['slug']])
+        t = ''.join(f'<li><a href="maqalat/{a["slug"]}.html#s{i}">{inl(x)}</a></li>' for i, x in toc)
+        return f'<nav class="toc" aria-label="محتويات المقال"><b>في هذا المقال</b><ol>{t}</ol></nav>\n' + h
     out = []
     for t, c in a['body']:
         if t == 'p': out.append(f'<p>{html.escape(c)}</p>')
