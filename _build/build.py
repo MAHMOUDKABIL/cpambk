@@ -55,7 +55,7 @@ def head(title, desc, extra=''):
 <link rel="manifest" href="manifest.webmanifest.json"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="style.css?v=20261203c"/>
 {extra}</head>
 <body>
 '''
@@ -186,7 +186,7 @@ LOGIN_MODAL = '''<div class="modal-overlay" id="registerModal" aria-hidden="true
 '''
 
 def tail(scripts=('config.js', 'main.js', 'extras.js')):
-    s = ''.join(f'<script src="{x}"></script>\n' for x in scripts)
+    s = ''.join(f'<script src="{x}?v=20261203c"></script>\n' for x in scripts)
     return f'''<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة">{ICON['up']}</button>
 <a href="{WA}" class="wa-float" target="_blank" rel="noopener" aria-label="مراسلة المكتب على واتساب">{ICON['wa']}<span>واتساب</span></a>
 {LOGIN_MODAL}{s}</body>
@@ -751,7 +751,7 @@ for fn, (t, d) in TOOL_META.items():
     chrome = '\n<!--chrome:start-->\n' + header('tools.html') + page_hero(t, t, d, '<a href="tools.html">الأدوات</a>') + '<!--chrome:end-->\n'
     s = s[:ins_top] + chrome + s[ins_top:]
     m = s.index('<script src="main.js"></script>')
-    foot = '<!--foot:start-->\n' + footer() + f'<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة">{ICON["up"]}</button>\n' + LOGIN_MODAL + '<script src="config.js"></script>\n<!--foot:end-->\n'
+    foot = '<!--foot:start-->\n' + footer() + f'<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة">{ICON["up"]}</button>\n' + LOGIN_MODAL + '<script src="config.js?v=20261203c"></script>\n<!--foot:end-->\n'
     s = s[:m] + foot + s[m:]
     # خط الهوية بدل Somar
     s = s.replace("'Somar Sans',", "'Readex Pro',")
