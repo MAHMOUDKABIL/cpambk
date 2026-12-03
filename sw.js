@@ -1,5 +1,5 @@
-const CACHE = 'albaze-v4';
-const CORE = ['./','./index.html','./services.html','./about.html','./articles.html','./contact.html','./tools.html','./service.html','./style.css','./main.js','./extras.js'];
+const CACHE = 'albaze-v5';
+const CORE = ['./','./index.html','./services.html','./about.html','./articles.html','./contact.html','./tools.html','./service.html','./book.html','./style.css','./main.js','./extras.js','./config.js','./logo.svg','./logo-light.svg','./book-cover-sm.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));

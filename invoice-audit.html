@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0E1B2C"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <link rel="stylesheet" href="style.css"/>
-<title>منصة الذكاء الاصطناعي لفحص الفواتير | محمود الباز قابيل</title>
+<title>فحص الفواتير الإلكترونية | مكتب محمود الباز قابيل</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -21,50 +21,68 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <style>
-  #invoice-audit-app{font-family:'Somar Sans',system-ui,-apple-system,sans-serif;background:#fff;color:var(--gray-800);margin:0;padding:0;box-sizing:border-box;}
+  #invoice-audit-app{font-family:'Readex Pro',system-ui,-apple-system,sans-serif;background:#fff;color:var(--gray-800);margin:0;padding:0;box-sizing:border-box;}
   #invoice-audit-app *{box-sizing:inherit;}
-  .audit-btn-primary{background:linear-gradient(120deg,var(--navy-700),var(--navy-500));color:#fff;}
-  .audit-btn-primary:hover{background:linear-gradient(120deg,var(--navy-800),var(--navy-600));}
+  .audit-btn-primary{background:var(--ink);color:#fff;}
+  .audit-btn-primary:hover{background:var(--ink-2);}
   .audit-btn-danger{background:#DC2626;color:#fff;}
   .audit-btn-danger:hover{background:#B91C1C;}
   .audit-btn-success{background:#1FA855;color:#fff;}
   .audit-btn-success:hover{background:#15803D;}
   .audit-btn-ghost{background:var(--gray-100);color:var(--gray-700);border:1px solid var(--gray-200);}
   .audit-btn-ghost:hover{background:var(--gray-200);}
-  .audit-header-bg{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));}
+  .audit-header-bg{background:var(--ink);border-bottom:3px solid var(--gold);}
   .audit-tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;}
   .audit-tag-blue{background:rgba(42,92,171,.12);color:var(--navy-600);}
   .audit-tag-purple{background:rgba(124,58,237,.12);color:#6D28D9;}
 </style>
 </head>
 <body>
-
-<div class="scroll-progress" id="scrollProgress"></div>
-
+<!--chrome:start-->
 <div class="topbar">
-  <div class="container topbar-inner">
-    <div class="topbar-info">
-      <a href="tel:+201100811408"><i class="fa-solid fa-phone"></i> 01100811408</a>
-      <a href="https://wa.me/201067777481" class="hide-s"><i class="fa-brands fa-whatsapp"></i> 01067777481</a>
-      <span class="d-none-m hide-s"><i class="fa-solid fa-clock"></i> السبت - الخميس: 9 ص - 5 م</span>
+  <div class="container">
+    <div class="tb-group tb-loc">
+      <span>الإسماعيلية · الشرقية</span>
+      <span class="sep hide-s"></span>
+      <span class="hide-s">السبت إلى الخميس، 9 ص إلى 5 م</span>
     </div>
-    <div class="topbar-links">
-      <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://wa.me/201067777481"><i class="fa-brands fa-whatsapp"></i></a>
-      <a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-      <span class="topbar-sep"></span>
-      <a href="index.html" style="color:#fff;font-weight:700;font-size:13px;padding:5px 14px;border:1px solid rgba(255,255,255,.2);border-radius:8px;"><i class="fa-solid fa-house" style="margin-left:5px;"></i> الرئيسية</a>
+    <div class="tb-group">
+      <a href="tel:+201100811408" class="num">01100811408</a>
+      <span class="sep hide-s"></span>
+      <a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="num hide-s">01067777481</a>
+      <span class="sep"></span>
+      <span class="tb-auth"><a href="admin.html">تسجيل الدخول</a><button type="button" data-open-register>تسجيل جديد</button></span>
     </div>
   </div>
 </div>
-
-<section class="page-hero" style="padding:40px 0;">
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="مكتب محمود الباز قابيل، الصفحة الرئيسية">
+      <img class="brand-logo" src="logo.svg" alt="" width="25" height="62"/>
+      <span class="brand-text"><strong>محمود الباز قابيل</strong><span>محاسب ومراجع قانوني · خبير ضرائب</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="services.html">الخدمات</a>
+      <a href="book.html">موسوعة الضرائب</a>
+      <a href="articles.html">المقالات</a>
+      <a href="tools.html" class="active">الأدوات</a>
+      <a href="about.html">عن المكتب</a>
+      <a href="contact.html">التواصل</a>
+      <a href="contact.html" class="nav-cta">طلب استشارة</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<section class="page-hero">
   <div class="container">
-    <div class="crumbs"><a href="index.html">الرئيسية</a><i class="fa-solid fa-chevron-left"></i><a href="tools.html">الأدوات الذكية</a><i class="fa-solid fa-chevron-left"></i><span class="cur">فحص الفواتير</span></div>
-    <h1>منصة الذكاء الاصطناعي <em>لفحص الفواتير</em></h1>
-    <p>تطبيق خوارزميات غابة العزل والشبكات العصبية لاكتشاف القيم الشاذة في فواتيرك تلقائياً</p>
+    <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><a href="tools.html">الأدوات</a><span class="cur">فحص الفواتير الإلكترونية</span></nav>
+    <h1>فحص الفواتير الإلكترونية</h1>
+    <p>تحليل ملف الفواتير بخوارزميات التعلم الآلي غير الموجَّه لاكتشاف الفواتير الشاذة. تتم المعالجة داخل متصفحك.</p>
   </div>
 </section>
+<!--chrome:end-->
+
 
 <div class="section" style="padding-top:30px;padding-bottom:80px;">
   <div class="container">
@@ -72,18 +90,70 @@
   </div>
 </div>
 
+<!--foot:start-->
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-bottom" style="border-top:none;">
-      <span>© 2026 محمود الباز قابيل — جميع الحقوق محفوظة</span>
-      <span><a href="tools.html">العودة إلى الأدوات الذكية</a></span>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="logo-light.svg" alt="" width="34" height="84"/><div><b>محمود الباز قابيل</b><span>محاسب ومراجع قانوني · خبير ضرائب</span></div></div>
+        <p>مقيد بسجل المحاسبين والمراجعين بوزارة المالية برقم <span class="num">44887</span>.</p>
+      </div>
+      <div>
+        <h4>الخدمات</h4>
+        <ul><li><a href="service.html?s=audit">مراجعة الحسابات</a></li><li><a href="service.html?s=tax">الضرائب والمنازعات الضريبية</a></li><li><a href="service.html?s=reports">اعتماد القوائم المالية</a></li><li><a href="service.html?s=setup">تأسيس الشركات</a></li><li><a href="service.html?s=feasibility">دراسات الجدوى</a></li><li><a href="service.html?s=import">حلول الاستيراد</a></li></ul>
+      </div>
+      <div>
+        <h4>المكتب</h4>
+        <ul>
+          <li><a href="about.html">عن المكتب</a></li>
+          <li><a href="book.html">موسوعة الضرائب المصرية</a></li>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="tools.html">الأدوات المهنية</a></li>
+          <li><a href="contact.html">التواصل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>التواصل</h4>
+        <ul>
+          <li><a href="tel:+201100811408" class="num">01100811408</a></li>
+          <li><a href="https://wa.me/201067777481" target="_blank" rel="noopener" class="num">01067777481</a></li>
+          <li><a href="mailto:mahmoudbazkabil@gmail.com">mahmoudbazkabil@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/mahmoud-kabil/" target="_blank" rel="noopener">لينكدإن</a> · <a href="https://www.facebook.com/profile.php?id=61590778595481" target="_blank" rel="noopener">فيسبوك</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مكتب محمود الباز قابيل. جميع الحقوق محفوظة.</span>
+      <span class="tb-auth"><a href="admin.html">تسجيل الدخول</a> · <button type="button" data-open-register style="color:inherit">تسجيل جديد</button></span>
     </div>
   </div>
 </footer>
-
-<button class="to-top" id="toTop"><i class="fa-solid fa-arrow-up"></i></button>
-<a href="https://wa.me/201067777481" class="wa-float" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-
+<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="modal-overlay" id="registerModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <button class="modal-close" data-close-register aria-label="إغلاق">&times;</button>
+    <h3 id="regTitle">تسجيل جديد</h3>
+    <p>سجّل بياناتك ليتواصل معك المكتب، ولتصلك تحديثات الضرائب والإصدارات الجديدة.</p>
+    <form id="registerForm" autocomplete="off">
+      <div class="form-group"><label for="rg-name">الاسم</label><input id="rg-name" name="name" type="text" required></div>
+      <div class="form-row">
+        <div class="form-group"><label for="rg-phone">رقم الهاتف</label><input id="rg-phone" name="phone" type="tel" required dir="ltr" pattern="[0-9+ ]{8,15}"></div>
+        <div class="form-group"><label for="rg-email">البريد الإلكتروني</label><input id="rg-email" name="email" type="email" dir="ltr"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label for="rg-job">الصفة</label><select id="rg-job" name="job"><option>صاحب عمل أو شركة</option><option>محاسب</option><option>محامٍ</option><option>طالب أو حديث تخرج</option><option>أخرى</option></select></div>
+        <div class="form-group"><label for="rg-gov">المحافظة</label><input id="rg-gov" name="gov" type="text"></div>
+      </div>
+      <div class="form-group"><label for="rg-note">ما الذي تحتاجه؟ <span class="muted">(اختياري)</span></label><textarea id="rg-note" name="note" style="min-height:80px"></textarea></div>
+      <div class="form-error" id="rgError"></div>
+      <button class="btn btn-primary full-btn" type="submit">تسجيل</button>
+      <p class="form-note">تُستخدم بياناتك للتواصل معك فقط، ولا تُشارك مع أي جهة.</p>
+    </form>
+    <div class="ok"><b>تم التسجيل</b><p class="muted">شكرًا لك، سيتواصل معك المكتب.</p></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<!--foot:end-->
 <script src="main.js"></script>
 
 <script type="text/babel">
@@ -220,9 +290,9 @@ const generateAnomalyReason = (row) => {
     reasons.push(`حالة الفاتورة "${row.status}" ومع ذلك تحمل قيمة مالية ضخمة، مما يستدعي المراجعة.`);
   if(dateDiff > 60) reasons.push(`فارق زمني مريب يبلغ ${Math.round(dateDiff)} يوم بين الإصدار والتقديم.`);
   if(reasons.length === 0){
-    if(row.isIfAnomaly && !row.isAeAnomaly) reasons.push("تم عزلها لأنها شاذة إحصائياً وفق خوارزمية غابة العزل — هيكل الفاتورة يبتعد عن النمط العام.");
+    if(row.isIfAnomaly && !row.isAeAnomaly) reasons.push("تم عزلها لأنها شاذة إحصائياً وفق خوارزمية غابة العزل، هيكل الفاتورة يبتعد عن النمط العام.");
     else if(!row.isIfAnomaly && row.isAeAnomaly) reasons.push("تم عزلها لأن الشبكة العصبية رصدت تركيبة بيانات غير متناسقة (خطأ إعادة بناء مرتفع).");
-    else reasons.push("تم عزلها لأنها حالة شاذة مزدوجة — التقطتها الخوارزميتان، مما يجعلها حالة مؤكدة تستوجب المراجعة البشرية.");
+    else reasons.push("تم عزلها لأنها حالة شاذة مزدوجة، التقطتها الخوارزميتان، مما يجعلها حالة مؤكدة تستوجب المراجعة البشرية.");
   }
   return reasons.join(' بالإضافة إلى ذلك، ');
 };
@@ -286,7 +356,7 @@ function App(){
         await processInvoices(parsed);
       }catch(err){
         console.error(err);
-        alert("خطأ في قراءة الملف — تأكد من تطابق الهيكل مع النموذج.");
+        alert("خطأ في قراءة الملف. تأكد من تطابق الهيكل مع النموذج.");
         setLoading(false);
       }
     };
@@ -369,8 +439,8 @@ function App(){
       <div className="audit-header-bg text-white shadow-lg p-6 rounded-t-xl">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-right">
-            <h2 className="text-2xl md:text-3xl font-bold mb-2">منصة الذكاء الاصطناعي لفحص الفواتير</h2>
-            <p className="text-sm opacity-80">غابة العزل + الشبكات العصبية — اكتشاف القيم الشاذة بدون قواعد بشرية مسبقة</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-2">فحص الفواتير الإلكترونية</h2>
+            <p className="text-sm opacity-80">غابة العزل (Isolation Forest) والمشفّر التلقائي (Autoencoder) لاكتشاف الفواتير الشاذة دون قواعد مسبقة</p>
           </div>
           <div className="bg-white/10 backdrop-blur px-5 py-3 rounded-lg border border-white/20 text-center">
             <p className="text-xs opacity-75 mb-1">إعداد الباحث</p>
@@ -406,7 +476,7 @@ function App(){
         {loading && (
           <div className="flex flex-col items-center justify-center p-10 bg-slate-50 rounded-xl border border-slate-200">
             <div className="w-14 h-14 border-4 border-slate-200 border-t-slate-900 rounded-full animate-spin"></div>
-            <p className="mt-4 text-slate-700 font-bold">الذكاء الاصطناعي يقوم الآن بفحص فواتيرك...</p>
+            <p className="mt-4 text-slate-700 font-bold">جارٍ تحليل الفواتير…</p>
           </div>
         )}
 
@@ -426,7 +496,7 @@ function App(){
                   <div className="flex justify-between items-start">
                     <div className="w-2/3">
                       <h1 className="text-2xl font-extrabold mb-3 leading-snug">تقرير تحليلي للمراجعة الآلية باستخدام التعلم غير الخاضع للإشراف</h1>
-                      <p className="text-sm opacity-80">من إعداد: محمود الباز قابيل — محاسب ومراجع قانوني وخبير ضرائب</p>
+                      <p className="text-sm opacity-80">من إعداد: محمود الباز قابيل، محاسب ومراجع قانوني وخبير ضرائب</p>
                     </div>
                     <div className="text-center bg-slate-800 p-3 rounded-lg border border-slate-700">
                       <p className="text-xs opacity-70 mb-1">تاريخ الاستخراج</p>
@@ -437,14 +507,14 @@ function App(){
                 <div className="p-8">
                   <h2 className="text-2xl font-bold text-slate-900 border-b-2 border-slate-200 pb-2 mb-4 inline-block">مقدمة وآلية الفحص</h2>
                   <p className="text-base mb-4 leading-relaxed" style={{textAlign:'justify'}}>يوضح هذا التقرير نتائج الفحص الآلي لمجموعة الفواتير المرفوعة. تم استخدام خوارزميات التعلم غير الخاضع للإشراف: <strong>غابة العزل (Isolation Forest)</strong> و<strong>الشبكات العصبية (Autoencoders)</strong>.</p>
-                  <p className="text-base mb-4 leading-relaxed" style={{textAlign:'justify'}}>الهدف: استنطاق البيانات واكتشاف الأخطاء بدون قواعد بشرية مسبقة. تم عزل الفواتير التي تكسر النمط الإحصائي الطبيعي — سواء لأخطاء حسابية، شذوذ في القيم، تضارب في التواريخ، أو حالات غير منطقية.</p>
+                  <p className="text-base mb-4 leading-relaxed" style={{textAlign:'justify'}}>الهدف: استنطاق البيانات واكتشاف الأخطاء بدون قواعد بشرية مسبقة. تم عزل الفواتير التي تكسر النمط الإحصائي الطبيعي، سواء لأخطاء حسابية، شذوذ في القيم، تضارب في التواريخ، أو حالات غير منطقية.</p>
                   <div className="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-l-lg mb-6 text-amber-900 font-semibold text-sm">ملاحظة: الفواتير المعزولة لم يُحكم عليها بالتزوير، بل تم تجنيبها للمراجعة البشرية.</div>
 
                   <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 mb-8">
                     <h3 className="text-lg font-bold text-slate-800 mb-3">كيف تقرأ أرقام التقييم (Scores)؟</h3>
                     <ul className="space-y-3 text-slate-700 text-sm">
                       <li><span className="audit-tag audit-tag-blue" dir="ltr">IF Score</span> <strong>تقييم غابة العزل:</strong> كلما كان أعلى، دل على شذوذ إحصائي كبير.</li>
-                      <li><span className="audit-tag audit-tag-purple" dir="ltr">AE Score</span> <strong>تقييم الشبكات العصبية:</strong> خطأ إعادة البناء — كلما ارتفع دل على تركيبة بيانات متناقضة.</li>
+                      <li><span className="audit-tag audit-tag-purple" dir="ltr">AE Score</span> <strong>تقييم الشبكات العصبية:</strong> خطأ إعادة البناء: كلما ارتفع دل على تركيبة بيانات متناقضة.</li>
                     </ul>
                   </div>
 

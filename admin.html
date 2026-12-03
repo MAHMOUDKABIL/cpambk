@@ -4,29 +4,30 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex"/>
-<link rel="icon" type="image/png" href="icon-64.png"/>
+<link rel="icon" type="image/svg+xml" href="logo.svg"/>
 <link rel="apple-touch-icon" href="icon-192.png"/>
 <link rel="manifest" href="manifest.webmanifest.json"/>
 <meta name="theme-color" content="#0E1B2C"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <link rel="stylesheet" href="style.css"/>
 <link rel="stylesheet" href="admin.css"/>
-<title>لوحة التحكم | محمود الباز قابيل</title>
+<title>تسجيل الدخول | مكتب محمود الباز قابيل</title>
 </head>
 <body class="admin-body">
 
 <div class="admin-login" id="adminLogin">
   <div class="al-card">
-    <div class="al-emblem"><i class="fa-solid fa-user-shield"></i></div>
-    <h1>لوحة التحكم</h1>
-    <p>محمود الباز قابيل — إدارة المحتوى والمقالات</p>
-    <form id="adminLoginForm">
-      <div class="form-group"><label>اسم المستخدم</label><input type="text" id="alUser" required autocomplete="username"></div>
-      <div class="form-group"><label>كلمة المرور</label><input type="password" id="alPass" required autocomplete="current-password"></div>
+    <img src="logo.svg" alt="" class="al-logo" width="30" height="76"/>
+    <h1>تسجيل الدخول</h1>
+    <p>لوحة إدارة موقع مكتب محمود الباز قابيل</p>
+    <form id="adminLoginForm" autocomplete="off">
+      <div class="form-group"><label for="alUser">اسم المستخدم</label><input type="text" id="alUser" name="al-u" required autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="form-group"><label for="alPass">كلمة المرور</label><input type="password" id="alPass" name="al-p" required autocomplete="new-password"></div>
       <div class="form-error" id="alError"></div>
-      <button class="btn btn-navy full-btn" type="submit"><i class="fa-solid fa-lock-open"></i> تسجيل الدخول</button>
+      <button class="btn btn-primary full-btn" type="submit" id="alSubmit">دخول</button>
     </form>
-    <a href="index.html" class="al-back"><i class="fa-solid fa-arrow-right"></i> العودة إلى الموقع</a>
+    <p class="al-note">لا يُحفظ تسجيل الدخول. يُطلب منك الدخول من جديد عند تحديث الصفحة أو إغلاقها.</p>
+    <div class="al-links"><a href="index.html" class="al-back">العودة إلى الموقع</a><a href="index.html#register" class="al-back">تسجيل جديد</a></div>
   </div>
 </div>
 
@@ -35,11 +36,12 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <img class="footer-logo" src="logo-light.png" alt="شعار محمود الباز قابيل" onerror="this.className='fd';this.removeAttribute('src');this.alt=''"/>
+      <img class="sb-logo" src="logo-light.svg" alt="" width="22" height="56"/>
       <div><b>محمود الباز قابيل</b><span>لوحة التحكم</span></div>
     </div>
     <nav class="sb-nav">
       <button class="sb-item active" data-view="dashboard"><i class="fa-solid fa-gauge-high"></i> الرئيسية</button>
+      <button class="sb-item" data-view="users"><i class="fa-solid fa-users"></i> المسجلون</button>
       <button class="sb-item" data-view="list"><i class="fa-solid fa-newspaper"></i> المقالات</button>
       <button class="sb-item" data-view="editor"><i class="fa-solid fa-pen-to-square"></i> نشر مقال جديد</button>
       <a class="sb-item" href="articles.html" target="_blank"><i class="fa-solid fa-eye"></i> عرض الموقع</a>
@@ -58,7 +60,7 @@
       <div class="at-left">
         <div class="admin-user">
           <span class="av"><i class="fa-solid fa-user"></i></span>
-          <div><b>admin</b><span>مدير الموقع</span></div>
+          <div><b id="whoami">الإدارة</b><span id="dbState">—</span></div>
         </div>
       </div>
     </div>
@@ -70,7 +72,7 @@
           <div class="ds-card"><div class="ds-ico blue"><i class="fa-solid fa-newspaper"></i></div><div><b id="statTotal">0</b><span>إجمالي المقالات</span></div></div>
           <div class="ds-card"><div class="ds-ico green"><i class="fa-solid fa-circle-check"></i></div><div><b id="statPub">0</b><span>مقالات منشورة</span></div></div>
           <div class="ds-card"><div class="ds-ico gray"><i class="fa-solid fa-file-pen"></i></div><div><b id="statDraft">0</b><span>مسودات</span></div></div>
-          <div class="ds-card"><div class="ds-ico navy"><i class="fa-solid fa-tags"></i></div><div><b id="statCats">0</b><span>التصنيفات</span></div></div>
+          <div class="ds-card"><div class="ds-ico navy"><i class="fa-solid fa-users"></i></div><div><b id="statUsers">0</b><span>المسجلون</span></div></div>
         </div>
         <div class="panel">
           <div class="panel-head">
@@ -81,6 +83,26 @@
             <table class="adm-tbl">
               <thead><tr><th>المقال</th><th>التصنيف</th><th>الحالة</th><th>التاريخ</th></tr></thead>
               <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-view" id="view-users" style="display:none;">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>المسجلون (<span id="usersCount">0</span>)</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <input type="search" id="usersSearch" class="adm-search" placeholder="بحث بالاسم أو الهاتف">
+              <button class="btn btn-gray" id="usersCsv" type="button">تصدير CSV</button>
+              <button class="btn btn-primary" id="usersReload" type="button">تحديث</button>
+            </div>
+          </div>
+          <div id="usersNotice"></div>
+          <div class="tbl-wrap">
+            <table class="adm-tbl">
+              <thead><tr><th>التاريخ</th><th>الاسم</th><th>الهاتف</th><th>البريد</th><th>الصفة</th><th>المحافظة</th><th>ملاحظات</th><th></th></tr></thead>
+              <tbody id="usersBody"></tbody>
             </table>
           </div>
         </div>
@@ -150,6 +172,7 @@
 
 <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toastMsg"></span></div>
 
+<script src="config.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
