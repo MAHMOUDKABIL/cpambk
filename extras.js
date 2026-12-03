@@ -132,6 +132,7 @@ if(mount){
     </section>`;
   }
   if(window.__observeReveals) window.__observeReveals(mount);
+  mount.querySelectorAll('.frame-in').forEach(f => { if('IntersectionObserver' in window){ const o = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ f.classList.add('in'); o.disconnect(); } }), {threshold:.2}); o.observe(f); } else f.classList.add('in'); });
   if(window.__bindFaq) window.__bindFaq(mount);
 }
 

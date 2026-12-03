@@ -55,7 +55,8 @@ def head(title, desc, extra=''):
 <link rel="manifest" href="manifest.webmanifest.json"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="style.css?v=20261203c"/>
+<link rel="stylesheet" href="style.css?v=20261205a"/>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-draw");</script>
 {extra}</head>
 <body>
 '''
@@ -186,7 +187,7 @@ LOGIN_MODAL = '''<div class="modal-overlay" id="registerModal" aria-hidden="true
 '''
 
 def tail(scripts=('config.js', 'main.js', 'extras.js')):
-    s = ''.join(f'<script src="{x}?v=20261203c"></script>\n' for x in scripts)
+    s = ''.join(f'<script src="{x}?v=20261205a"></script>\n' for x in scripts)
     return f'''<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة">{ICON['up']}</button>
 <a href="{WA}" class="wa-float" target="_blank" rel="noopener" aria-label="مراسلة المكتب على واتساب">{ICON['wa']}<span>واتساب</span></a>
 {LOGIN_MODAL}{s}</body>
@@ -227,6 +228,8 @@ def write(name, body):
     open(name, 'w', encoding='utf-8').write(body)
     print('wrote', name)
 
+LOGO_SVG = open('logo-light.svg', encoding='utf-8').read().replace('<svg ', '<svg class="logo-draw" role="img" aria-label="شعار محمود الباز قابيل" ', 1)
+
 # =====================================================================
 # الصفحة الرئيسية
 # =====================================================================
@@ -249,7 +252,7 @@ index = head('محمود الباز قابيل | محاسب ومراجع قان�
     </div>
   </div>
   <figure class="hero-panel">
-    <img src="logo-light.svg" alt="شعار محمود الباز قابيل" width="190" height="470"/>
+    {LOGO_SVG}
     <figcaption>MAHMOUD ELBAZ KABIL · CPA &amp; LEGAL AUDITOR</figcaption>
   </figure>
 </section>
@@ -266,7 +269,7 @@ index = head('محمود الباز قابيل | محاسب ومراجع قان�
 
 <section class="section book-band">
   <div class="container book-feature">
-    <a href="book.html" class="book-cover reveal" aria-label="تفاصيل كتاب موسوعة الضرائب المصرية">
+    <a href="book.html" class="book-cover tilt" aria-label="تفاصيل كتاب موسوعة الضرائب المصرية">
       <img src="book-cover-sm.jpg" alt="غلاف كتاب موسوعة الضرائب المصرية" width="560" height="793" loading="lazy"/>
     </a>
     <div class="book-copy reveal">
@@ -289,8 +292,9 @@ index = head('محمود الباز قابيل | محاسب ومراجع قان�
 </section>
 
 <section class="section">
-  <div class="container split">
-    <div class="reveal">
+  <div class="container split about-home">
+    <div>
+    <div>
       <span class="eyebrow">عن المكتب</span>
       <h2 class="h-section">ممارسة مهنية تقوم على المراجعة القانونية والمنازعات الضريبية</h2>
       <div class="prose" style="margin-top:22px">
@@ -299,13 +303,18 @@ index = head('محمود الباز قابيل | محاسب ومراجع قان�
       </div>
       <a href="about.html" class="link-arrow">المزيد عن المكتب {ARROW}</a>
     </div>
-    <ul class="cred reveal">
+          <ul class="cred">
       <li><span>الصفة</span><b>محاسب ومراجع قانوني، خبير ضرائب</b></li>
       <li><span>القيد</span><b>سجل المحاسبين والمراجعين بوزارة المالية، رقم <span class="num">44887</span></b></li>
       <li><span>الدراسة</span><b>دراسات عليا في المحاسبة والمراجعة، كلية التجارة، جامعة قناة السويس</b></li>
       <li><span>العضويات</span><b>جمعية الضرائب المصرية، الجمعية المصرية للمالية العامة والضرائب، جمعية التشريع الضريبي</b></li>
       <li><span>المؤلفات</span><b><a href="book.html">موسوعة الضرائب المصرية</a>، دار العلوم، <span class="num">2026</span></b></li>
     </ul>
+    </div>
+    <figure class="cards-pair home-cards" aria-label="بطاقة المكتب">
+      <img class="cp-back" src="img/card-back.png" alt="" width="700" height="400" loading="lazy">
+      <img class="cp-front" src="img/card-front.png" alt="بطاقة محمود الباز قابيل بوجهيها" width="700" height="400" loading="lazy">
+    </figure>
   </div>
 </section>
 
@@ -388,7 +397,7 @@ about = head('عن المكتب | محمود الباز قابيل', 'محمود
       <p>له اهتمام خاص بربط النظم الحديثة بالمراجعة الإلكترونية، وبتحليل مجتمع الفواتير الإلكترونية كاملًا لاكتشاف المخاطر، وهو ما بُنيت عليه <a href="tools.html" style="border-bottom:1px solid var(--gold)">أداة فحص الفواتير</a> المتاحة على الموقع.</p>
       <p>صدر له كتاب <a href="book.html" style="border-bottom:1px solid var(--gold)">موسوعة الضرائب المصرية</a> عن دار العلوم للنشر والتوزيع، الطبعة الأولى <span class="num">2026</span>.</p>
     </div>
-    <ul class="cred reveal">
+    <div><ul class="cred reveal">
       <li><span>الصفة</span><b>محاسب ومراجع قانوني، خبير ضرائب</b></li>
       <li><span>القيد</span><b>سجل المحاسبين والمراجعين، رقم <span class="num">44887</span></b></li>
       <li><span>الدراسة</span><b>دراسات عليا في المحاسبة والمراجعة، كلية التجارة، جامعة قناة السويس</b></li>
@@ -396,6 +405,10 @@ about = head('عن المكتب | محمود الباز قابيل', 'محمود
       <li><span>الشركات</span><b>مؤسس وشريك في الحارس جروب لإدارة المشروعات، وفي انترسوفت للحلول المتكاملة ودعم ريادة الأعمال</b></li>
       <li><span>الفروع</span><b>الإسماعيلية · الشرقية</b></li>
     </ul>
+    <figure class="cards-pair" aria-label="بطاقة المكتب">
+      <img class="cp-back" src="img/card-back.png" alt="" width="700" height="400" loading="lazy">
+      <img class="cp-front" src="img/card-front.png" alt="بطاقة محمود الباز قابيل بوجهيها" width="700" height="400" loading="lazy">
+    </figure></div>
   </div>
 </section>
 <section class="section bg-paper">
@@ -575,7 +588,7 @@ book_ld = '''<meta property="og:type" content="book"/>
 book = head('موسوعة الضرائب المصرية | محمود الباز قابيل', 'موسوعة الضرائب المصرية لمحمود الباز قابيل، محاسب ومراجع قانوني. دراسة موضوعية في ضوء التشريعات والأحكام والتعليمات حتى نوفمبر 2026، في 464 صفحة. دار العلوم للنشر والتوزيع.', book_ld) + header('book.html') + f'''<main>
 <section class="book-hero">
   <div class="container book-feature">
-    <figure class="book-cover big"><img src="book-cover.jpg" alt="غلاف كتاب موسوعة الضرائب المصرية" width="989" height="1400"/></figure>
+    <figure class="book-cover big tilt"><img src="book-cover.jpg" alt="غلاف كتاب موسوعة الضرائب المصرية" width="989" height="1400"/></figure>
     <div class="book-copy">
       <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span class="cur">موسوعة الضرائب المصرية</span></nav>
       <span class="eyebrow">صدر حديثًا · الطبعة الأولى <span class="num">2026</span></span>
@@ -745,13 +758,13 @@ for fn, (t, d) in TOOL_META.items():
         ins_top = body_i
         f0 = s.index('<footer class="site-footer">')
         # الفوتر وما بعده حتى أول سكربت main.js
-        f1 = s.index('<script src="main.js"></script>')
+        f1 = s.index('<script src="main.js')
         # احتفظ بنافذة الدخول إن وُجدت ضمن المنطقة المحذوفة؟ نعيد إدراجها من القالب
         s = s[:f0] + s[f1:]
     chrome = '\n<!--chrome:start-->\n' + header('tools.html') + page_hero(t, t, d, '<a href="tools.html">الأدوات</a>') + '<!--chrome:end-->\n'
     s = s[:ins_top] + chrome + s[ins_top:]
-    m = s.index('<script src="main.js"></script>')
-    foot = '<!--foot:start-->\n' + footer() + f'<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة">{ICON["up"]}</button>\n' + LOGIN_MODAL + '<script src="config.js?v=20261203c"></script>\n<!--foot:end-->\n'
+    m = s.index('<script src="main.js')
+    foot = '<!--foot:start-->\n' + footer() + f'<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة">{ICON["up"]}</button>\n' + LOGIN_MODAL + '<script src="config.js?v=20261205a"></script>\n<!--foot:end-->\n'
     s = s[:m] + foot + s[m:]
     # خط الهوية بدل Somar
     s = s.replace("'Somar Sans',", "'Readex Pro',")
