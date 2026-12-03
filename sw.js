@@ -1,4 +1,4 @@
-const CACHE = 'albaze-v3';
+const CACHE = 'albaze-v4';
 const CORE = ['./','./index.html','./services.html','./about.html','./articles.html','./contact.html','./tools.html','./service.html','./style.css','./main.js','./extras.js'];
 
 self.addEventListener('install', e => {
