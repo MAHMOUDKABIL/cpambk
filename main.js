@@ -272,7 +272,7 @@ if(orderForm){
   orderForm.addEventListener('submit', e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(orderForm).entries());
-    let t = `السلام عليكم، أريد حجز نسخة من كتاب «موسوعة الضرائب المصرية».\nالاسم: ${f.name}\nالهاتف: ${f.phone}\nالمحافظة: ${f.gov}\nنوع الغلاف: ${f.cover}\nعدد النسخ: ${f.qty}`;
+    let t = `السلام عليكم، أريد حجز نسخة من كتاب «موسوعة الضرائب المصرية».\nالاسم: ${f.name}\nالهاتف: ${f.phone}\nالمحافظة: ${f.gov}\nالنسخة: مجلدة\nعدد النسخ: ${f.qty}`;
     if(f.note && f.note.trim()) t += `\nملاحظات: ${f.note.trim()}`;
     waOpen(orderForm.dataset.wa || '201034005030', t);
   });
