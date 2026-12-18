@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /* متابعة أوامر الشغل · ملف الخادم (Google Apps Script)
    هذا الملف مولد من core.js و src/gas-adapter.js عن طريق build.sh
    الصقه كاملا في محرر Apps Script. التفاصيل في SETUP.md */
@@ -608,6 +609,6 @@ function doPost(e) {
 function setupSheets() {
   Object.keys(WO_SHEET_NAMES).forEach(woSheet);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var def = ss.getSheetByName('Sheet1') || ss.getSheetByName('ورقة1');
+  var def = ss.getSheetByName('Sheet1') || ss.getSheetByName('الورقة1') || ss.getSheetByName('ورقة1');
   if (def && ss.getSheets().length > 1 && def.getLastRow() === 0) ss.deleteSheet(def);
 }

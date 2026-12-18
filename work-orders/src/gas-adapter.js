@@ -133,6 +133,6 @@ function doPost(e) {
 function setupSheets() {
   Object.keys(WO_SHEET_NAMES).forEach(woSheet);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var def = ss.getSheetByName('Sheet1') || ss.getSheetByName('ورقة1');
+  var def = ss.getSheetByName('Sheet1') || ss.getSheetByName('الورقة1') || ss.getSheetByName('ورقة1');
   if (def && ss.getSheets().length > 1 && def.getLastRow() === 0) ss.deleteSheet(def);
 }
