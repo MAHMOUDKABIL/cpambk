@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /work-orders/
 Sitemap: https://mahmoudkabil.github.io/cpambk/sitemap.xml
