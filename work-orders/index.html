@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>متابعة أوامر الشغل · مكتب محمود الباز قابيل</title>
+<meta name="claude:search" content="برنامج داخلي لمكتب محاسبة لمتابعة أوامر الشغل: قائمة العملاء، وسجل تحديثات بالتاريخ لكل ملف يكتبه كل مستخدم، ولوحة مدير لإضافة المستخدمين وصلاحياتهم. واجهة عربية كحلي وذهبي تشبه قائمة مهام أو نظام تذاكر.">
+<link rel="icon" href="../icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<div id="demo-bar" class="demo-bar" hidden>
+  وضع التجربة: البيانات تحفظ في هذا المتصفح فقط. للدخول جرب <b>admin</b> وكلمة المرور <b>12345678</b>.
+  <button type="button" id="demo-reset" class="link">إعادة بيانات التجربة</button>
+</div>
+
+<section id="login" class="login" hidden>
+  <form id="login-form" class="login-card" autocomplete="on">
+    <img src="../logo.png" alt="" class="login-logo" onerror="this.remove()">
+    <h1>متابعة أوامر الشغل</h1>
+    <p class="muted">مكتب محمود الباز قابيل للمحاسبة والمراجعة</p>
+    <label>اسم المستخدم<input name="username" autocomplete="username" dir="ltr" required></label>
+    <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" dir="ltr" required></label>
+    <p class="error" id="login-error" hidden></p>
+    <button class="btn primary block" type="submit">دخول</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <a href="#/" class="brand"><span class="brand-mark">م</span><span><b>متابعة أوامر الشغل</b><small>مكتب محمود الباز قابيل</small></span></a>
+    <nav class="nav">
+      <a href="#/" data-nav="clients">العملاء</a>
+      <a href="#/recent" data-nav="recent">آخر التحديثات</a>
+      <a href="#/admin" data-nav="admin" id="nav-admin" hidden>المستخدمين والصلاحيات</a>
+    </nav>
+    <div class="me">
+      <button type="button" class="me-btn" id="me-btn"></button>
+      <div class="menu" id="me-menu" hidden>
+        <button type="button" id="btn-password">تغيير كلمة المرور</button>
+        <button type="button" id="btn-logout">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+  <main id="view" class="wrap"></main>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head"><h2 id="modal-title"></h2><button type="button" class="x" data-close aria-label="إغلاق">×</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js?v=1"></script>
+<script src="core.js?v=1"></script>
+<script src="api.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
