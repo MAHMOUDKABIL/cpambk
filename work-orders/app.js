@@ -4,6 +4,28 @@
   var S = { me: null, users: [], userMap: {}, clients: [], statuses: [], workTypes: [], permList: [] };
   var F = { q: '', status: '', assignee: '', archived: false, special: '' };
   var STALE_DAYS = 14;
+  var CACHE_KEY = 'wo_cache_v1';
+  var D = {};          // ملفات العملاء المحملة: معرف العميل -> {client, updates}
+  var lastUsers = null, lastRecent = null;
+  var pending = 0;
+
+  function saveCache() {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ me: S.me, users: S.users, clients: S.clients, statuses: S.statuses, workTypes: S.workTypes, permList: S.permList }));
+    } catch (e) { /* المتصفح ممتلئ أو يمنع الحفظ: نكمل بدون نسخة محلية */ }
+  }
+  function readCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function clearCache() {
+    try { localStorage.removeItem(CACHE_KEY); } catch (e) { /* لا شيء */ }
+    D = {}; lastUsers = null; lastRecent = null;
+  }
+  function setSync(n) {
+    pending = Math.max(0, pending + n);
+    var el = document.getElementById('sync');
+    if (el) el.hidden = pending === 0;
+  }
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
@@ -60,7 +82,9 @@
   }
 
   function call(action, data) {
+    setSync(1);
     return API.call(action, data).then(function (r) {
+      setSync(-1);
       if (!r || !r.ok) {
         if (r && r.error === 'auth') { logoutLocal(); }
         var e = new Error((r && r.message) || 'حدث خطأ');
@@ -105,6 +129,7 @@
     API.call('login', { username: f.username.value, password: f.password.value }).then(function (r) {
       busy(btn, false);
       if (!r.ok) { err.textContent = r.message; err.hidden = false; return; }
+      clearCache();
       API.setToken(r.token);
       f.password.value = '';
       start();
@@ -113,6 +138,7 @@
 
   function logoutLocal() {
     API.setToken(null);
+    clearCache();
     S.me = null;
     showLogin();
   }
@@ -146,22 +172,60 @@
   }
 
   /* ---------- بدء التشغيل ---------- */
-  function applyLoad(r) {
+  function applyLoad(r, fromCache) {
     S.me = r.me; S.users = r.users; S.clients = r.clients; S.statuses = r.statuses; S.workTypes = r.workTypes; S.permList = r.permList;
-    S.userMap = {}; r.users.forEach(function (u) { S.userMap[u.id] = u; });
+    setUsers(r.users);
+    if (!fromCache) saveCache();
+  }
+  function setUsers(list) {
+    S.users = list;
+    S.userMap = {}; list.forEach(function (u) { S.userMap[u.id] = u; });
   }
 
-  function refresh() { return call('load').then(applyLoad); }
+  function refresh() { return call('load').then(function (r) { applyLoad(r); }); }
+
+  function onListPage() { var h = location.hash.replace(/^#\/?/, ''); return h === '' && $('#modal').hidden; }
+
+  function showShell() {
+    $('#me-btn').textContent = S.me.name + ' ▾';
+    $('#nav-admin').hidden = !can('admin');
+  }
 
   function start() {
     $('#login').hidden = true;
-    $('#view').innerHTML = '<div class="loading">جاري التحميل...</div>';
     $('#app').hidden = false;
+    var cached = readCache();
+    if (cached && cached.me) {
+      // نعرض آخر نسخة محفوظة فورا، ونحدثها من الشيت في الخلفية
+      applyLoad(cached, true);
+      showShell();
+      route();
+      refresh().then(function () {
+        showShell();
+        if (onListPage()) renderClientsPreserving();
+      }).catch(function (e) { if (e.code !== 'auth') toast(e.message, true); });
+      return;
+    }
+    $('#view').innerHTML = '<div class="loading">جاري التحميل...</div>';
     refresh().then(function () {
-      $('#me-btn').textContent = S.me.name + ' ▾';
-      $('#nav-admin').hidden = !can('admin');
+      showShell();
       route();
     }).catch(function (e) { if (e.code !== 'auth') toast(e.message, true); });
+  }
+
+  // إعادة رسم قائمة العملاء بدون فقد ما كتبه المستخدم في البحث
+  function renderClientsPreserving() {
+    var q = $('#f-q'), focused = q && document.activeElement === q;
+    viewClients();
+    if (focused && $('#f-q')) { $('#f-q').focus(); var v = $('#f-q').value; $('#f-q').setSelectionRange(v.length, v.length); }
+  }
+
+  function upsertClient(c) {
+    var found = false;
+    S.clients = S.clients.map(function (x) { if (x.id === c.id) { found = true; return c; } return x; });
+    if (!found) S.clients.unshift(c);
+    if (D[c.id]) D[c.id].client = c;
+    saveCache();
   }
 
   window.addEventListener('hashchange', function () { if (S.me) route(); });
@@ -290,27 +354,45 @@
       if (isNew) { data.nextStep = f.nextStep.value; data.dueDate = f.dueDate.value; }
       busy($('button', f), true);
       call('saveClient', { client: data }).then(function (r) {
-        return refresh().then(function () {
-          closeModal();
-          toast(isNew ? 'تمت إضافة العميل' : 'تم حفظ البيانات');
-          if (isNew) location.hash = '#/c/' + encodeURIComponent(r.client.id); else route();
-        });
+        upsertClient(r.client);
+        closeModal();
+        toast(isNew ? 'تمت إضافة العميل' : 'تم حفظ البيانات');
+        if (isNew) location.hash = '#/c/' + encodeURIComponent(r.client.id);
+        else if (D[r.client.id]) renderClient(D[r.client.id]);
+        else route();
       }).catch(function (er) { busy($('button', f), false); toast(er.message, true); });
     });
   }
 
   /* ---------- صفحة العميل ---------- */
+  function currentClientId() {
+    var m = location.hash.match(/^#\/c\/(.+)$/);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
   function viewClient(id) {
-    $('#view').innerHTML = '<div class="loading">جاري تحميل ملف العميل...</div>';
-    call('client', { id: id }).then(function (r) { renderClient(r); })
-      .catch(function (e) { $('#view').innerHTML = '<div class="empty">' + esc(e.message) + '<br><a href="#/">رجوع للعملاء</a></div>'; });
+    // نعرض فورا ما عندنا (الملف المحمل قبل كده، أو بيانات العميل من القائمة)، ثم نجيب الجديد من الشيت
+    var summary = S.clients.filter(function (x) { return x.id === id; })[0];
+    if (D[id]) renderClient(D[id]);
+    else if (summary) renderClient({ client: summary, updates: null });
+    else $('#view').innerHTML = '<div class="loading">جاري تحميل ملف العميل...</div>';
+    var before = D[id] ? JSON.stringify(D[id]) : '';
+    call('client', { id: id }).then(function (r) {
+      if (currentClientId() !== id) { D[id] = r; return; }
+      if (JSON.stringify(r) === before) return;
+      var uf = $('#update-form');
+      if (uf && uf.text.value.trim()) { D[id] = r; upsertClient(r.client); return; }
+      renderClient(r);
+    }).catch(function (e) {
+      if (currentClientId() !== id) return;
+      if (D[id] || summary) toast(e.message, true);
+      else $('#view').innerHTML = '<div class="empty">' + esc(e.message) + '<br><a href="#/">رجوع للعملاء</a></div>';
+    });
   }
 
   function renderClient(r) {
-    var c = r.client, ups = r.updates;
-    var idx = -1;
-    S.clients.forEach(function (x, i) { if (x.id === c.id) idx = i; });
-    if (idx >= 0) S.clients[idx] = c;
+    var c = r.client, loadingUps = !r.updates, ups = r.updates || [];
+    if (!loadingUps) { D[c.id] = r; upsertClient(c); }
     var who = c.assignees.map(uname).join('، ') || 'لم يحدد';
     var html = '<a href="#/" class="back no-print">→ كل العملاء</a>' +
       '<div class="print-only"><h1>سجل ملف العميل</h1><p class="muted">مكتب محمود الباز قابيل · طبع في ' + fmtTime(new Date().toISOString()) + '</p></div>' +
@@ -325,15 +407,15 @@
       fact('نوع الشغل', c.workType) + fact('رقم التسجيل الضريبي', c.taxId) + fact('التليفون', c.phone) +
       '<dt>المسؤول</dt><dd>' + esc(who) + '</dd>' +
       '<dt>فتح الملف</dt><dd>' + fmtTime(c.createdAt) + '<br><span class="muted small">بواسطة ' + esc(uname(c.createdBy)) + '</span></dd>' +
-      '<dt>عدد التحديثات</dt><dd>' + ups.filter(function (u) { return !u.deleted; }).length + '</dd>' +
+      '<dt>عدد التحديثات</dt><dd>' + (loadingUps ? '...' : ups.filter(function (u) { return !u.deleted; }).length) + '</dd>' +
       '</dl>' +
       (c.nextStep || c.dueDate ? '<div class="next-box"><b>الخطوة القادمة:</b> ' + esc(c.nextStep || '') + (c.dueDate ? '<br>الموعد: ' + dueHtml(c.dueDate) : '') + '</div>' : '') +
       (c.notes ? '<div class="next-box"><b>ملاحظات:</b><div style="white-space:pre-wrap">' + esc(c.notes) + '</div></div>' : '') +
       '</div>' +
       (can('add_update') && !c.archived ? updateFormHtml(c) : '') +
       '</div>' +
-      '<div class="panel"><h2>سجل الملف (' + ups.filter(function (u) { return !u.deleted; }).length + ')</h2><div class="timeline">' +
-      (ups.length ? ups.map(tlItem).join('') : '<p class="muted">لا توجد تحديثات بعد.</p>') +
+      '<div class="panel"><h2>سجل الملف' + (loadingUps ? '' : ' (' + ups.filter(function (u) { return !u.deleted; }).length + ')') + '</h2><div class="timeline">' +
+      (loadingUps ? '<p class="muted">جاري تحميل السجل...</p>' : ups.length ? ups.map(tlItem).join('') : '<p class="muted">لا توجد تحديثات بعد.</p>') +
       '</div></div></div>';
     $('#view').innerHTML = html;
 
@@ -341,8 +423,10 @@
     if ($('#btn-edit')) $('#btn-edit').addEventListener('click', function () { clientForm(c); });
     if ($('#btn-arch')) $('#btn-arch').addEventListener('click', function () {
       confirmBox(c.archived ? 'إعادة العميل من الأرشيف؟' : 'نقل العميل للأرشيف؟ سيبقى سجله محفوظا بالكامل ويمكن إعادته في أي وقت.', c.archived ? 'إعادة' : 'نقل للأرشيف', function () {
-        call('archiveClient', { id: c.id, archived: !c.archived }).then(function () {
-          return refresh().then(function () { toast('تم'); viewClient(c.id); });
+        call('archiveClient', { id: c.id, archived: !c.archived }).then(function (res) {
+          upsertClient(res.client);
+          toast('تم');
+          if (currentClientId() === c.id) renderClient({ client: res.client, updates: r.updates });
         }).catch(function (e) { toast(e.message, true); });
       });
     });
@@ -356,8 +440,7 @@
         nextStep: uf.nextStep.value, dueDate: uf.dueDate.value
       }).then(function (res) {
         toast('تم حفظ التحديث');
-        renderClient(res);
-        refresh();
+        if (currentClientId() === c.id) renderClient(res); else { D[c.id] = res; upsertClient(res.client); }
       }).catch(function (er) { busy($('button', uf), false); toast(er.message, true); });
     });
 
@@ -370,7 +453,7 @@
     $$('[data-del]').forEach(function (b) {
       b.addEventListener('click', function () {
         confirmBox('حذف هذا التحديث؟ سيبقى ظاهرا للمدير على أنه محذوف.', 'حذف', function () {
-          call('deleteUpdate', { id: b.getAttribute('data-del') }).then(function (res) { toast('تم الحذف'); renderClient(res); refresh(); })
+          call('deleteUpdate', { id: b.getAttribute('data-del') }).then(function (res) { toast('تم الحذف'); renderClient(res); })
             .catch(function (e) { toast(e.message, true); });
         });
       });
@@ -419,28 +502,41 @@
       var f = e.target;
       busy($('button', f), true);
       call('editUpdate', { id: u.id, text: f.text.value, eventDate: f.eventDate.value }).then(function (res) {
-        closeModal(); toast('تم التعديل'); renderClient(res); refresh();
+        closeModal(); toast('تم التعديل'); renderClient(res);
       }).catch(function (er) { busy($('button', f), false); toast(er.message, true); });
     });
   }
 
   /* ---------- آخر التحديثات ---------- */
   function viewRecent() {
-    $('#view').innerHTML = '<div class="page-head"><h1>آخر التحديثات</h1></div><div class="loading">جاري التحميل...</div>';
+    if (lastRecent) renderRecent(lastRecent);
+    else $('#view').innerHTML = '<div class="page-head"><h1>آخر التحديثات</h1></div><div class="loading">جاري التحميل...</div>';
     call('recent', { limit: 150 }).then(function (r) {
+      lastRecent = r;
+      if (location.hash === '#/recent') renderRecent(r);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function renderRecent(r) {
       var html = '<div class="page-head"><h1>آخر التحديثات</h1><span class="muted small">آخر ما كتبه فريق المكتب على كل الملفات</span></div>';
       html += r.updates.length ? '<div class="cards">' + r.updates.map(function (u) {
         return '<a class="card recent-item" href="#/c/' + encodeURIComponent(u.clientId) + '"><div class="when">' + fmtTime(u.createdAt) + '<br>' + esc(uname(u.userId)) + '</div>' +
           '<div><div class="row1"><h3>' + esc(u.clientName) + '</h3>' + badge(u.status) + '<span class="fileno">' + fmtDay(u.eventDate) + '</span></div><div class="tl-text">' + esc(u.text) + '</div></div></a>';
       }).join('') + '</div>' : '<div class="empty">لا توجد تحديثات بعد</div>';
       $('#view').innerHTML = html;
-    }).catch(function (e) { toast(e.message, true); });
   }
 
   /* ---------- لوحة الأدمن ---------- */
   function viewAdmin() {
-    $('#view').innerHTML = '<div class="loading">جاري التحميل...</div>';
+    if (lastUsers) renderAdmin(lastUsers);
+    else $('#view').innerHTML = '<div class="loading">جاري التحميل...</div>';
     call('users').then(function (r) {
+      lastUsers = r;
+      if (location.hash === '#/admin' && $('#modal').hidden) renderAdmin(r);
+    }).catch(function (e) { toast(e.message, true); });
+  }
+
+  function renderAdmin(r) {
       var html = '<div class="page-head"><h1>المستخدمين والصلاحيات</h1><button class="btn primary" id="btn-new-user">+ مستخدم جديد</button></div>' +
         '<div style="overflow-x:auto"><table class="users"><thead><tr><th>الاسم</th><th>اسم الدخول</th><th>النوع</th><th>الحالة</th><th>آخر دخول</th><th></th></tr></thead><tbody>' +
         r.users.map(function (u) {
@@ -457,7 +553,6 @@
           userForm(r.users.filter(function (u) { return u.id === b.getAttribute('data-user'); })[0], r.permList);
         });
       });
-    }).catch(function (e) { toast(e.message, true); });
   }
 
   function userForm(u, permList) {
@@ -484,8 +579,12 @@
       call('saveUser', { user: {
         id: u.id || '', name: f.name.value, username: f.username.value, password: f.password.value, role: f.role.value,
         active: f.active.checked, perms: $$('input[name=perms]:checked', f).map(function (x) { return x.value; })
-      } }).then(function () {
-        return refresh().then(function () { closeModal(); toast(isNew ? 'تمت إضافة المستخدم' : 'تم الحفظ'); viewAdmin(); });
+      } }).then(function (res) {
+        lastUsers = res;
+        setUsers(res.users.map(function (x) { return { id: x.id, name: x.name, active: x.active }; }));
+        saveCache();
+        closeModal(); toast(isNew ? 'تمت إضافة المستخدم' : 'تم الحفظ');
+        renderAdmin(res);
       }).catch(function (er) { busy($('button', f), false); toast(er.message, true); });
     });
   }
