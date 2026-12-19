@@ -415,6 +415,7 @@
       (c.notes ? '<div class="next-box"><b>ملاحظات:</b><div style="white-space:pre-wrap">' + esc(c.notes) + '</div></div>' : '') +
       '</div>' +
       (can('add_update') && !c.archived ? updateFormHtml(c) : '') +
+      (can('admin') ? ledgerHtml(r.ledger, loadingUps) : '') +
       '</div>' +
       '<div class="panel"><h2>سجل الملف' + (loadingUps ? '' : ' (' + ups.filter(function (u) { return !u.deleted; }).length + ')') + '</h2><div class="timeline">' +
       (loadingUps ? '<p class="muted">جاري تحميل السجل...</p>' : ups.length ? ups.map(tlItem).join('') : '<p class="muted">لا توجد تحديثات بعد.</p>') +
@@ -463,6 +464,58 @@
     $$('[data-hist]').forEach(function (b) {
       b.addEventListener('click', function () { var h = $('#hist-' + b.getAttribute('data-hist')); h.hidden = !h.hidden; });
     });
+
+    var lf = $('#ledger-form');
+    if (lf) lf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      busy($('button', lf), true);
+      var kind = lf.type.value;
+      call('addEntry', {
+        clientId: c.id, type: kind, amount: lf.amount.value, entryDate: lf.entryDate.value, description: lf.description.value
+      }).then(function (res) {
+        toast(kind === 'in' ? 'تم تسجيل الوارد' : 'تم تسجيل المنصرف');
+        if (currentClientId() === c.id) renderClient(res); else { D[c.id] = res; upsertClient(res.client); }
+      }).catch(function (er) { busy($('button', lf), false); toast(er.message, true); });
+    });
+    $$('[data-del-entry]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        confirmBox('حذف هذا المبلغ من حسابات العميل؟', 'حذف', function () {
+          call('deleteEntry', { id: b.getAttribute('data-del-entry') }).then(function (res) { toast('تم الحذف'); renderClient(res); })
+            .catch(function (er) { toast(er.message, true); });
+        });
+      });
+    });
+  }
+
+  /* ---------- حسابات العميل (تظهر لمدير النظام فقط، والخادم لا يرسلها لغيره) ---------- */
+  function fmtMoney(n) {
+    return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+
+  function ledgerHtml(L, loading) {
+    var head = '<div class="panel ledger no-print" style="margin-top:16px"><h2>حسابات العميل <span class="muted small">(تظهر لمدير النظام فقط)</span></h2>';
+    if (!L) return head + '<p class="muted">' + (loading ? 'جاري تحميل الحسابات...' : 'الحسابات تشتغل بعد تحديث كود السكربت في Apps Script.') + '</p></div>';
+    var bal = L.balance;
+    return head +
+      '<div class="ledger-sum">' +
+      '<div><span>الوارد</span><b class="in">' + fmtMoney(L.totalIn) + '</b></div>' +
+      '<div><span>المنصرف</span><b class="out">' + fmtMoney(L.totalOut) + '</b></div>' +
+      '<div><span>الرصيد</span><b class="' + (bal < 0 ? 'out' : 'in') + '">' + fmtMoney(bal) + '</b></div>' +
+      '</div>' +
+      '<form id="ledger-form" class="ledger-form">' +
+      '<div class="two"><label>النوع<select name="type"><option value="in">وارد (مبلغ داخل)</option><option value="out">منصرف (مبلغ خارج)</option></select></label>' +
+      '<label>المبلغ (جنيه)<input name="amount" inputmode="decimal" required placeholder="0"></label></div>' +
+      '<label>الوصف<input name="description" required maxlength="500" placeholder="مثال: أتعاب مراجعة 2025 أو رسوم مأمورية"></label>' +
+      '<label>التاريخ<input type="date" name="entryDate" value="' + API.today() + '" required></label>' +
+      '<button class="btn primary block">تسجيل المبلغ</button></form>' +
+      (L.entries.length ? '<div class="ledger-list">' + L.entries.map(function (a) {
+        return '<div class="ledger-row">' +
+          '<div class="ledger-main"><span class="ledger-amt ' + a.type + '">' + (a.type === 'in' ? '+' : '-') + ' ' + fmtMoney(a.amount) + '</span>' +
+          '<span class="ledger-desc">' + esc(a.description) + '</span></div>' +
+          '<div class="ledger-meta">' + fmtDay(a.entryDate) + ' · ' + (a.type === 'in' ? 'وارد' : 'منصرف') + ' · ' + esc(uname(a.createdBy)) +
+          ' <button class="link" data-del-entry="' + esc(a.id) + '">حذف</button></div></div>';
+      }).join('') + '</div>' : '<p class="muted small" style="margin-top:10px">لا توجد مبالغ مسجلة بعد.</p>') +
+      '</div>';
   }
 
   function fact(k, v) { return v ? '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>' : ''; }

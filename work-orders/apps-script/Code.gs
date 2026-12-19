@@ -25,13 +25,15 @@ var WO_WORK_TYPES = ['مراجعة قوائم مالية', 'إقرار ضريب�
 var WO_TABLES = {
   users: ['id', 'username', 'name', 'role', 'perms', 'active', 'passHash', 'salt', 'createdAt', 'updatedAt', 'lastLoginAt'],
   clients: ['id', 'fileNo', 'name', 'taxId', 'phone', 'workType', 'status', 'assignees', 'nextStep', 'dueDate', 'notes', 'archived', 'createdBy', 'createdAt', 'updatedAt', 'lastUpdateAt', 'lastUpdateBy', 'lastUpdateText'],
-  updates: ['id', 'clientId', 'userId', 'eventDate', 'text', 'status', 'nextStep', 'dueDate', 'createdAt', 'editedAt', 'editedBy', 'history', 'deleted', 'deletedAt', 'deletedBy']
+  updates: ['id', 'clientId', 'userId', 'eventDate', 'text', 'status', 'nextStep', 'dueDate', 'createdAt', 'editedAt', 'editedBy', 'history', 'deleted', 'deletedAt', 'deletedBy'],
+  accounts: ['id', 'clientId', 'type', 'amount', 'entryDate', 'description', 'createdBy', 'createdAt', 'deleted', 'deletedAt', 'deletedBy']
 };
 
 var WO_LABELS = {
   users: ['المعرف', 'اسم الدخول', 'الاسم', 'النوع', 'الصلاحيات', 'نشط', 'كلمة المرور (مشفرة)', 'ملح التشفير', 'تاريخ الإضافة', 'آخر تعديل', 'آخر دخول'],
   clients: ['المعرف', 'رقم الملف', 'اسم العميل', 'رقم التسجيل الضريبي', 'التليفون', 'نوع الشغل', 'الحالة', 'المسؤولون', 'الخطوة القادمة', 'موعد الخطوة', 'ملاحظات', 'مؤرشف', 'أضافه', 'تاريخ الإضافة', 'آخر تعديل', 'آخر تحديث', 'آخر تحديث بواسطة', 'نص آخر تحديث'],
-  updates: ['المعرف', 'معرف العميل', 'المستخدم', 'تاريخ الحدث', 'ما حدث', 'الحالة بعد التحديث', 'الخطوة القادمة', 'موعد الخطوة', 'وقت التسجيل', 'وقت التعديل', 'عدله', 'النسخ السابقة', 'محذوف', 'وقت الحذف', 'حذفه']
+  updates: ['المعرف', 'معرف العميل', 'المستخدم', 'تاريخ الحدث', 'ما حدث', 'الحالة بعد التحديث', 'الخطوة القادمة', 'موعد الخطوة', 'وقت التسجيل', 'وقت التعديل', 'عدله', 'النسخ السابقة', 'محذوف', 'وقت الحذف', 'حذفه'],
+  accounts: ['المعرف', 'معرف العميل', 'النوع (وارد/منصرف)', 'المبلغ', 'التاريخ', 'الوصف', 'سجله', 'وقت التسجيل', 'محذوف', 'وقت الحذف', 'حذفه']
 };
 
 var WO_READ_ACTIONS = { load: 1, client: 1, recent: 1, me: 1, users: 1, exportAll: 1 };
@@ -213,7 +215,54 @@ function createWoCore(store, deps) {
     var ups = store.all('updates').filter(function (u) {
       return u.clientId === c.id && (u.deleted !== '1' || me.perms.admin);
     });
-    return { client: publicClient(c), updates: sortUpdates(ups).map(function (u) { return publicUpdate(u, me); }) };
+    var out = { client: publicClient(c), updates: sortUpdates(ups).map(function (u) { return publicUpdate(u, me); }) };
+    // حسابات العميل (وارد ومنصرف ورصيد) لا تخرج من الخادم إلا لمدير النظام
+    if (me.perms.admin) out.ledger = ledgerFor(c.id);
+    return out;
+  }
+
+  /* ---------- حسابات العميل (لمدير النظام فقط) ---------- */
+  function money(n) { return Math.round(n * 100) / 100; }
+  function ledgerFor(clientId) {
+    var totalIn = 0, totalOut = 0;
+    var entries = store.all('accounts').filter(function (a) { return a.clientId === clientId && a.deleted !== '1'; });
+    entries.sort(function (a, b) {
+      if (a.entryDate !== b.entryDate) return a.entryDate < b.entryDate ? 1 : -1;
+      return a.createdAt < b.createdAt ? 1 : -1;
+    });
+    var list = entries.map(function (a) {
+      var amt = Number(a.amount) || 0;
+      if (a.type === 'in') totalIn += amt; else totalOut += amt;
+      return { id: a.id, type: a.type === 'in' ? 'in' : 'out', amount: money(amt), entryDate: a.entryDate,
+        description: a.description, createdBy: a.createdBy, createdAt: a.createdAt };
+    });
+    totalIn = money(totalIn); totalOut = money(totalOut);
+    return { entries: list, totalIn: totalIn, totalOut: totalOut, balance: money(totalIn - totalOut) };
+  }
+  function addEntry(me, req) {
+    need(me, 'admin');
+    var c = getClientFor(me, req.clientId);
+    var type = req.type === 'in' ? 'in' : req.type === 'out' ? 'out' : '';
+    if (!type) fail('invalid', 'اختار وارد أو منصرف');
+    var amount = Number(String(req.amount == null ? '' : req.amount).replace(/,/g, '').trim());
+    if (!isFinite(amount) || amount <= 0) fail('invalid', 'اكتب المبلغ بالأرقام وأكبر من صفر');
+    if (amount > 1e12) fail('invalid', 'المبلغ كبير جدا');
+    var description = str(req.description, 500);
+    if (!description) fail('invalid', 'اكتب وصف المبلغ');
+    var entryDate = isDate(str(req.entryDate)) ? str(req.entryDate) : deps.today();
+    store.insert('accounts', {
+      id: deps.newId(), clientId: c.id, type: type, amount: String(money(amount)), entryDate: entryDate,
+      description: description, createdBy: me.id, createdAt: deps.now(), deleted: '', deletedAt: '', deletedBy: ''
+    });
+    return clientDetail(me, { id: c.id });
+  }
+  function deleteEntry(me, req) {
+    need(me, 'admin');
+    var a = findBy('accounts', 'id', str(req.id));
+    if (!a || a.deleted === '1') fail('not_found', 'المبلغ غير موجود');
+    getClientFor(me, a.clientId);
+    store.update('accounts', a.id, { deleted: '1', deletedAt: deps.now(), deletedBy: me.id });
+    return clientDetail(me, { id: a.clientId });
   }
 
   function recent(me, req) {
@@ -441,6 +490,8 @@ function createWoCore(store, deps) {
     addUpdate: addUpdate,
     editUpdate: editUpdate,
     deleteUpdate: deleteUpdate,
+    addEntry: addEntry,
+    deleteEntry: deleteEntry,
     changePassword: changePassword,
     users: listUsers,
     saveUser: saveUser,
@@ -478,7 +529,7 @@ function createWoCore(store, deps) {
    ربط البرنامج بـ Google Sheets (يعمل داخل Google Apps Script)
    ========================================================== */
 
-var WO_SHEET_NAMES = { users: 'المستخدمين', clients: 'العملاء', updates: 'التحديثات' };
+var WO_SHEET_NAMES = { users: 'المستخدمين', clients: 'العملاء', updates: 'التحديثات', accounts: 'الحسابات' };
 var WO_SESSION_SECONDS = 6 * 60 * 60;
 
 function woSheet(table) {

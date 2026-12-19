@@ -16,10 +16,10 @@
     try { sessions = JSON.parse(localStorage.getItem('wo_demo_sessions') || '{}'); } catch (e) { sessions = {}; }
     function saveSessions() { localStorage.setItem('wo_demo_sessions', JSON.stringify(sessions)); }
     var store = {
-      all: function (t) { return JSON.parse(JSON.stringify(data[t])); },
-      insert: function (t, o) { data[t].push(JSON.parse(JSON.stringify(o))); save(); },
+      all: function (t) { return JSON.parse(JSON.stringify(data[t] || [])); },
+      insert: function (t, o) { (data[t] = data[t] || []).push(JSON.parse(JSON.stringify(o))); save(); },
       update: function (t, id, patch) {
-        data[t].forEach(function (r) { if (r.id === id) for (var k in patch) r[k] = patch[k]; });
+        (data[t] || []).forEach(function (r) { if (r.id === id) for (var k in patch) r[k] = patch[k]; });
         save();
       },
       withLock: function (fn) { return fn(); }
@@ -72,7 +72,7 @@
         user(b, 'ahmed', 'أحمد محمد', 'user', ['view_all', 'add_client', 'add_update', 'export'], '12345678'),
         user(c, 'sara', 'سارة علي', 'user', ['add_update'], '12345678')
       ],
-      clients: [], updates: []
+      clients: [], updates: [], accounts: []
     };
     var samples = [
       { name: 'شركة النيل للمقاولات', fileNo: '101', workType: 'مراجعة قوائم مالية', status: 'جاري العمل', assignees: b, next: 'استلام كشوف البنك من العميل', due: 2,
@@ -100,6 +100,14 @@
         createdAt: data.updates[data.updates.length - s.ups.length].createdAt, updatedAt: last.createdAt,
         lastUpdateAt: last.createdAt, lastUpdateBy: last.userId, lastUpdateText: last.text });
     });
+    // مبالغ تجريبية في حسابات أول عميل (تظهر لمدير النظام فقط)
+    var c0 = data.clients[0].id;
+    [[18, 'in', 15000, 'دفعة مقدمة من أتعاب مراجعة 2025'], [9, 'out', 750, 'رسوم استخراج مستندات من المأمورية'], [2, 'in', 5000, 'دفعة ثانية من الأتعاب']]
+      .forEach(function (e) {
+        var t = daysAgo(e[0]);
+        data.accounts.push({ id: rid(), clientId: c0, type: e[1], amount: String(e[2]), entryDate: t.day, description: e[3],
+          createdBy: a, createdAt: t.iso, deleted: '', deletedAt: '', deletedBy: '' });
+      });
     return data;
   }
 
