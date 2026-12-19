@@ -1,9 +1,9 @@
 /* عامل الخدمة لتطبيق متابعة أوامر الشغل
    يحفظ ملفات الواجهة على الموبايل حتى يفتح التطبيق بسرعة.
    بيانات العملاء لا تمر من هنا: تأتي من خادم Google مباشرة. */
-var CACHE = 'wo-shell-v3';
+var CACHE = 'wo-shell-v4';
 var SHELL = [
-  './', './index.html', './app.css?v=3', './app.js?v=3', './api.js?v=3', './core.js?v=3', './config.js?v=3',
+  './', './index.html', './app.css?v=4', './app.js?v=4', './api.js?v=4', './core.js?v=4', './config.js?v=4',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-64.png'
 ];
 

@@ -102,6 +102,19 @@ a.card:hover{border-color:var(--gold)}
 .client-grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .panel h2{font-size:16px;margin-bottom:12px}
+.ledger-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.ledger-sum div{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px}
+.ledger-sum span{display:block;font-size:12px;color:var(--muted)}
+.ledger-sum b{font-family:var(--font-head);font-size:18px;direction:ltr;display:block;text-align:right}
+.ledger-sum b.in,.ledger-amt.in{color:var(--green)}
+.ledger-sum b.out,.ledger-amt.out{color:var(--red)}
+.ledger-form{border-top:1px dashed var(--line);padding-top:12px}
+.ledger-list{margin-top:14px;border-top:1px solid var(--line)}
+.ledger-row{padding:9px 0;border-bottom:1px solid var(--line)}
+.ledger-main{display:flex;gap:10px;align-items:baseline}
+.ledger-amt{font-family:var(--font-head);font-weight:600;white-space:nowrap;direction:ltr}
+.ledger-desc{flex:1;white-space:pre-wrap}
+.ledger-meta{font-size:12px;color:var(--faint)}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:0}
 .facts dt{color:var(--muted)}
 .facts dd{margin:0;word-break:break-word}

@@ -2,7 +2,7 @@
    ربط البرنامج بـ Google Sheets (يعمل داخل Google Apps Script)
    ========================================================== */
 
-var WO_SHEET_NAMES = { users: 'المستخدمين', clients: 'العملاء', updates: 'التحديثات' };
+var WO_SHEET_NAMES = { users: 'المستخدمين', clients: 'العملاء', updates: 'التحديثات', accounts: 'الحسابات' };
 var WO_SESSION_SECONDS = 6 * 60 * 60;
 
 function woSheet(table) {
