@@ -146,19 +146,79 @@ table.users th{background:var(--cream);font-weight:500;color:var(--ink)}
 .loading{padding:40px;text-align:center;color:var(--muted)}
 
 .print-only{display:none}
+/* ---------- شريط التنقل السفلي وزر الإضافة (للموبايل) ---------- */
+.tabbar,.fab{display:none}
+.install-link{display:block;margin:14px auto 0;font-size:14px}
+.steps{padding-inline-start:20px;margin:0 0 14px;line-height:2}
+.sheet-list{display:grid;gap:8px}
+html{-webkit-tap-highlight-color:transparent}
+
 @media (max-width:860px){
   .client-grid{grid-template-columns:1fr}
-  .filters{grid-template-columns:1fr 1fr}
-  .filters .search{grid-column:1/-1}
-  .top{flex-wrap:wrap;gap:8px;padding:10px 12px}
-  .nav{order:3;flex-basis:100%;overflow-x:auto}
-  .brand small{display:none}
   .recent-item{grid-template-columns:1fr;gap:2px}
   .two{grid-template-columns:1fr}
 }
+
+@media (max-width:760px){
+  body{font-size:15px;overscroll-behavior-y:none}
+  input,select,textarea{font-size:16px!important}
+  .top{padding:calc(10px + env(safe-area-inset-top)) 14px 10px;gap:10px}
+  .nav,.me{display:none}
+  .brand-mark{width:34px;height:34px}
+  .brand small{display:none}
+  .sync{margin-inline-start:auto}
+  .wrap{padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+  .page-head{margin-bottom:12px}
+  .page-head h1{font-size:20px}
+  .page-head #btn-new{display:none}
+
+  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -14px rgba(14,27,44,.35)}
+  .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;min-height:48px;
+    color:var(--faint);text-decoration:none;background:none;border:0;font:inherit;font-size:11px;cursor:pointer}
+  .tabbar svg{width:24px;height:24px;fill:currentColor}
+  .tabbar a.on{color:var(--ink)}
+  .tabbar a.on svg{fill:var(--gold-deep)}
+  .fab{display:flex;align-items:center;justify-content:center;position:fixed;left:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:21;
+    width:56px;height:56px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);font-size:30px;line-height:1;
+    box-shadow:0 10px 24px -8px rgba(14,27,44,.55);cursor:pointer}
+  .fab[hidden]{display:none!important}
+
+  .stats{display:flex;overflow-x:auto;gap:8px;margin:0 -12px 12px;padding:0 12px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .stats::-webkit-scrollbar{display:none}
+  .stat{flex:0 0 auto;min-width:118px;scroll-snap-align:start;padding:8px 12px}
+  .stat b{font-size:20px}
+  .filters{grid-template-columns:1fr 1fr;gap:8px;padding:8px;position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:5}
+  .filters .search{grid-column:1/-1}
+  .filters .check{grid-column:1/-1}
+  .card{padding:12px 14px;border-radius:10px}
+  a.card:active{background:var(--paper-2)}
+  .row1 h3{font-size:15px}
+  .meta{font-size:12.5px}
+  .last{font-size:13.5px}
+
+  .panel{padding:14px;border-radius:10px}
+  .actions .btn{padding:8px 12px;font-size:14px}
+  .btn{min-height:42px}
+
+  .modal{align-items:flex-end;padding:0}
+  .modal-box{max-width:none;border-radius:16px 16px 0 0;max-height:92vh;display:flex;flex-direction:column;
+    padding-bottom:env(safe-area-inset-bottom);animation:sheet .22s ease-out}
+  #modal-body{overflow-y:auto}
+  .form-foot .btn{flex:1;justify-content:center}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom));max-width:calc(100% - 32px);text-align:center}
+  .login{min-height:100vh;padding:calc(20px + env(safe-area-inset-top)) 16px 20px}
+
+  table.users thead{display:none}
+  table.users,table.users tbody,table.users tr,table.users td{display:block;width:100%}
+  table.users tr{border-bottom:1px solid var(--line);padding:10px 12px}
+  table.users td{border:0;padding:2px 0}
+}
+@keyframes sheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.modal-box{animation:none}.sync:before{animation:none}}
 @media print{
   body{background:#fff;font-size:12pt}
-  .top,.demo-bar,.no-print,.tl-foot .link,.modal,.toast{display:none!important}
+  .top,.demo-bar,.no-print,.tl-foot .link,.modal,.toast,.tabbar,.fab{display:none!important}
   .wrap{padding:0;max-width:none}
   .client-grid{grid-template-columns:1fr}
   .panel{border:0;padding:0 0 10px}
