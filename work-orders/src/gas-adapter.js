@@ -63,8 +63,14 @@ function woStore() {
       });
     },
     insert: function (table, obj) {
-      woSheet(table).appendRow(toRow(table, obj));
-      delete cache[table];
+      var sh = woSheet(table);
+      sh.appendRow(toRow(table, obj));
+      // نضيف الصف للنسخة المقروءة بدل ما نقرا الورقة كلها تاني
+      if (cache[table]) {
+        var o = { _row: sh.getLastRow() };
+        WO_TABLES[table].forEach(function (k) { o[k] = obj[k] == null ? '' : String(obj[k]); });
+        cache[table].push(o);
+      }
     },
     update: function (table, id, patch) {
       var list = rows(table);
@@ -74,7 +80,7 @@ function woStore() {
           for (var k in list[i]) merged[k] = list[i][k];
           for (var p in patch) merged[p] = patch[p];
           woSheet(table).getRange(list[i]._row, 1, 1, WO_TABLES[table].length).setValues([toRow(table, merged)]);
-          delete cache[table];
+          for (var q in patch) list[i][q] = patch[q] == null ? '' : String(patch[q]);
           return;
         }
       }
