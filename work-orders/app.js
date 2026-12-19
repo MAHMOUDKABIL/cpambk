@@ -415,7 +415,7 @@
       (c.notes ? '<div class="next-box"><b>ملاحظات:</b><div style="white-space:pre-wrap">' + esc(c.notes) + '</div></div>' : '') +
       '</div>' +
       (can('add_update') && !c.archived ? updateFormHtml(c) : '') +
-      (can('admin') ? ledgerHtml(r.ledger) : '') +
+      (can('admin') ? ledgerHtml(r.ledger, loadingUps) : '') +
       '</div>' +
       '<div class="panel"><h2>سجل الملف' + (loadingUps ? '' : ' (' + ups.filter(function (u) { return !u.deleted; }).length + ')') + '</h2><div class="timeline">' +
       (loadingUps ? '<p class="muted">جاري تحميل السجل...</p>' : ups.length ? ups.map(tlItem).join('') : '<p class="muted">لا توجد تحديثات بعد.</p>') +
@@ -492,9 +492,9 @@
     return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   }
 
-  function ledgerHtml(L) {
+  function ledgerHtml(L, loading) {
     var head = '<div class="panel ledger no-print" style="margin-top:16px"><h2>حسابات العميل <span class="muted small">(تظهر لمدير النظام فقط)</span></h2>';
-    if (!L) return head + '<p class="muted">جاري تحميل الحسابات...</p></div>';
+    if (!L) return head + '<p class="muted">' + (loading ? 'جاري تحميل الحسابات...' : 'الحسابات تشتغل بعد تحديث كود السكربت في Apps Script.') + '</p></div>';
     var bal = L.balance;
     return head +
       '<div class="ledger-sum">' +
