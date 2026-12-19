@@ -189,6 +189,7 @@
   function showShell() {
     $('#me-btn').textContent = S.me.name + ' ▾';
     $('#nav-admin').hidden = !can('admin');
+    $('#tab-admin').hidden = !can('admin');
   }
 
   function start() {
@@ -239,7 +240,8 @@
     else if (parts[0] === 'recent') { nav = 'recent'; viewRecent(); }
     else if (parts[0] === 'admin' && can('admin')) { nav = 'admin'; viewAdmin(); }
     else { viewClients(); }
-    $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === nav); });
+    $$('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === nav); });
+    $('#fab-new').hidden = !(nav === 'clients' && parts[0] !== 'c' && can('add_client'));
     window.scrollTo(0, 0);
   }
 
@@ -622,6 +624,59 @@
           }))));
       }, 400);
     }).catch(function (e) { toast(e.message, true); });
+  }
+
+  /* ---------- تطبيق الموبايل ---------- */
+  var installEvent = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isMobile = isIOS || /android/i.test(navigator.userAgent);
+
+  function showInstallButtons() {
+    $$('[data-install]').forEach(function (b) { b.hidden = standalone || !(installEvent || isMobile); });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvent = e;
+    showInstallButtons();
+  });
+  window.addEventListener('appinstalled', function () {
+    standalone = true; installEvent = null; showInstallButtons();
+    toast('تم تثبيت التطبيق على الموبايل');
+  });
+
+  function installApp() {
+    $('#me-menu').hidden = true;
+    if (installEvent) {
+      installEvent.prompt();
+      installEvent.userChoice.then(function () { installEvent = null; showInstallButtons(); });
+      return;
+    }
+    var steps = isIOS
+      ? '<ol class="steps"><li>افتح الصفحة دي من متصفح <b>Safari</b>.</li><li>اضغط زر المشاركة (المربع اللي طالع منه سهم) تحت الشاشة.</li><li>اختار <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen).</li><li>اضغط <b>إضافة</b>، وهتلاقي أيقونة «أوامر الشغل» على الشاشة.</li></ol>'
+      : '<ol class="steps"><li>افتح الصفحة دي من متصفح <b>Chrome</b>.</li><li>اضغط القائمة (التلات نقط فوق).</li><li>اختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</li><li>اضغط <b>تثبيت</b>، وهتلاقي أيقونة «أوامر الشغل» مع باقي التطبيقات.</li></ol>';
+    openModal('تثبيت التطبيق على الموبايل', steps + '<div class="form-foot"><button type="button" class="btn primary" data-close>تمام</button></div>');
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-install]')) installApp();
+  });
+
+  $('#tab-me').addEventListener('click', function () {
+    if (!S.me) return;
+    openModal('حسابي',
+      '<p style="margin-top:0"><b>' + esc(S.me.name) + '</b><br><span class="muted small" dir="ltr">' + esc(S.me.username) + '</span></p>' +
+      '<div class="sheet-list">' +
+      (standalone ? '' : '<button type="button" class="btn block" data-install>تثبيت التطبيق على الموبايل</button>') +
+      '<button type="button" class="btn block" id="me-pw">تغيير كلمة المرور</button>' +
+      '<button type="button" class="btn block danger" id="me-out">تسجيل الخروج</button></div>');
+    $('#me-pw').addEventListener('click', function () { closeModal(); $('#btn-password').click(); });
+    $('#me-out').addEventListener('click', function () { closeModal(); $('#btn-logout').click(); });
+  });
+  $('#fab-new').addEventListener('click', function () { clientForm(null); });
+
+  showInstallButtons();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* المتصفح لا يدعمه */ }); });
   }
 
   /* ---------- تشغيل ---------- */
